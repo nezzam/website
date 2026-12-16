@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Nezam</title>
+  <meta name="description" content="This page is not on the Nezam site.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1a2b49">
+  <link rel="icon" type="image/png" href="assets/logo-icon-transparent.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("nezam-theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <main id="main" class="section">
+    <div class="wrap">
+      <p class="kicker">404</p>
+      <h1>This page is not on Nezam.</h1>
+      <p class="lede">The address does not match a page on this site.</p>
+      <div class="actions" style="margin-top:1.5rem">
+        <a class="btn btn--solid" href="index.html">Nezam home</a>
+        <a class="btn" href="ar/index.html" hreflang="ar" lang="ar">نظام Nezam</a>
+      </div>
+      <h2 style="margin-top:3rem">هذه الصفحة ليست على نظام Nezam.</h2>
+      <p class="lede">العنوان لا يطابق صفحة في هذا الموقع.</p>
+    </div>
+  </main>
+</body>
+</html>

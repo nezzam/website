@@ -1,533 +1,401 @@
-const translations = {
-  en: {
-    // Nav
-    "nav.home": "Home",
-    "nav.about": "About",
-    "nav.services": "Services",
-    "nav.portfolio": "Portfolio",
-    "nav.products": "Products",
-    "nav.contact": "Contact",
-    "nav.brand": "Nezam Systems",
+(function () {
+  "use strict";
 
-    // Hero
-    "hero.badge": "Odoo Gold Partner · ERP Specialists",
-    "hero.title": "Transform Your Business with",
-    "hero.titleHighlight": "Smart ERP Solutions",
-    "hero.subtitle": "Nezam Systems delivers end-to-end Odoo implementation, customization, and support — helping manufacturers, retailers, and enterprises across the MENA region streamline operations and scale with confidence.",
-    "hero.cta1": "Explore Services",
-    "hero.cta2": "Get in Touch",
-    "hero.stat1.value": "120+",
-    "hero.stat1.label": "Projects Delivered",
-    "hero.stat2.value": "15+",
-    "hero.stat2.label": "Industries Served",
-    "hero.stat3.value": "98%",
-    "hero.stat3.label": "Client Retention",
+  const translations = {
+    en: {
+      "nav.home": "Home",
+      "nav.about": "About",
+      "nav.services": "Services",
+      "nav.products": "Apps",
+      "nav.portfolio": "Clients",
+      "nav.contact": "Contact",
+      "nav.brand": "Nezam",
+      "nav.open": "Open menu",
+      "nav.close": "Close menu",
+      "nav.theme.dark": "Switch to dark",
+      "nav.theme.light": "Switch to light",
+      "skip": "Skip to content",
 
-    // Home sections
-    "home.why.label": "Why Nezam",
-    "home.why.title": "Built for Real Business Challenges",
-    "home.why.subtitle": "We don't just install software — we architect systems that fit how your team actually works.",
-    "home.why.card1.title": "Industry Expertise",
-    "home.why.card1.desc": "Deep experience in manufacturing, retail, F&B, and logistics — sectors where Odoo delivers measurable ROI.",
-    "home.why.card2.title": "End-to-End Delivery",
-    "home.why.card2.desc": "From discovery and blueprint to go-live and ongoing support, one team owns your entire ERP journey.",
-    "home.why.card3.title": "Local + Global",
-    "home.why.card3.desc": "Arabic-first implementations with international standards — VAT, e-invoicing, and multi-currency ready.",
+      "hero.kicker": "Odoo studio · Cairo",
+      "hero.title1": "Nezam writes Odoo",
+      "hero.title2": "modules in Cairo.",
+      "hero.lede": "Nezam is a two-person studio. Ayman Gamal and one colleague have built custom Odoo modules since 2022, and publish apps on the Odoo App Store. Nezam — نظام — is the Arabic word for system.",
+      "hero.cta.apps": "See the apps",
+      "hero.cta.contact": "Write to us",
+      "stat.founded.value": "2022",
+      "stat.founded.label": "Founded in Cairo",
+      "stat.apps.value": "60+",
+      "stat.apps.label": "Apps on the Odoo App Store",
+      "stat.clients.value": "9",
+      "stat.clients.label": "Clients on this site",
 
-    "home.services.label": "Our Services",
-    "home.services.title": "Complete Odoo Capabilities",
-    "home.services.subtitle": "Six core services covering every stage of your ERP lifecycle.",
-    "home.services.link": "View All Services",
-    "service.customization.title": "Customization",
-    "service.customization.desc": "Tailor Odoo modules to match your unique workflows, reports, and business rules.",
-    "service.implementation.title": "Implementation",
-    "service.implementation.desc": "Structured rollout with data migration, user training, and phased go-live strategies.",
-    "service.support.title": "Support",
-    "service.support.desc": "Dedicated SLA-backed support with proactive monitoring and rapid issue resolution.",
-    "service.migration.title": "Migration",
-    "service.migration.desc": "Seamless transition from legacy ERP, spreadsheets, or older Odoo versions.",
-    "service.integration.title": "Integration",
-    "service.integration.desc": "Connect Odoo with payment gateways, e-commerce, IoT devices, and third-party APIs.",
-    "service.consultancy.title": "Consultancy",
-    "service.consultancy.desc": "Strategic ERP advisory — process mapping, module selection, and digital transformation roadmaps.",
+      "work.kicker": "How we work",
+      "work.title": "Four steps, then the code.",
+      "work.lede": "You talk to the people who write the module. There is no account manager in between.",
+      "work.1.title": "Listen",
+      "work.1.text": "You tell us what is stuck. If you want, we look at the database with you.",
+      "work.2.title": "Agree",
+      "work.2.text": "We write down what we will build, and what it costs, before we start.",
+      "work.3.title": "Build",
+      "work.3.text": "You see the module while it is still being written, not only on the last day.",
+      "work.4.title": "Hand over",
+      "work.4.text": "We install it, walk through it with you, and answer when something is off.",
 
-    "home.milestones.label": "Our Journey",
-    "home.milestones.title": "Milestones That Define Us",
-    "home.milestones.subtitle": "A track record of growth, innovation, and client success.",
-    "milestone.2015.year": "2015",
-    "milestone.2015.title": "Founded",
-    "milestone.2015.desc": "Nezam Systems established with a mission to democratize ERP for MENA businesses.",
-    "milestone.2018.year": "2018",
-    "milestone.2018.title": "Odoo Partnership",
-    "milestone.2018.desc": "Became an official Odoo partner, expanding our certified consultant team.",
-    "milestone.2021.year": "2021",
-    "milestone.2021.title": "100+ Projects",
-    "milestone.2021.desc": "Crossed 100 successful implementations across manufacturing and retail sectors.",
-    "milestone.2024.year": "2024",
-    "milestone.2024.title": "Regional Expansion",
-    "milestone.2024.desc": "Opened operations in UAE, KSA, and Egypt with Arabic-localized solutions.",
+      "home.services.kicker": "Services",
+      "home.services.title": "What you can hire us for.",
+      "home.services.lede": "The same list we put at the end of our app pages on the Odoo App Store.",
+      "home.services.link": "What each one means",
 
-    "home.partners.label": "Trusted By Industry Leaders",
-    "partner.odoo": "Odoo",
-    "partner.microsoft": "Microsoft Azure",
-    "partner.aws": "Amazon AWS",
-    "partner.stripe": "Stripe",
-    "partner.woocommerce": "WooCommerce",
-    "partner.shopify": "Shopify",
-    "partner.zatca": "ZATCA E-Invoicing",
-    "partner.eta": "ETA Egypt",
+      "svc.1.title": "Odoo Customization",
+      "svc.2.title": "Odoo Implementation",
+      "svc.3.title": "Odoo Support",
+      "svc.4.title": "Odoo Migration",
+      "svc.5.title": "Odoo Training",
+      "svc.6.title": "Odoo Integration",
+      "svc.7.title": "Odoo Consultancy",
+      "svc.8.title": "Odoo Licensing",
+      "svc.9.title": "Hire Odoo Developer",
+      "svc.1.text": "Modules and changes so Odoo follows the way the company already works.",
+      "svc.2.text": "Installing and configuring Odoo, and staying through go-live.",
+      "svc.3.text": "Fixes and small changes after the system is in use.",
+      "svc.4.text": "Moving an Odoo database to a newer version, or bringing existing data into Odoo.",
+      "svc.5.text": "A walkthrough for the people who will use what we built.",
+      "svc.6.text": "Connecting Odoo to another system the company already runs.",
+      "svc.7.text": "A look at the problem, and a straight answer about what is worth building.",
+      "svc.8.text": "Help working out the Odoo edition and the number of users.",
+      "svc.9.text": "Hire the studio to write a module, or to work inside your database.",
 
-    "home.cta.title": "Ready to Modernize Your Operations?",
-    "home.cta.subtitle": "Schedule a free consultation and discover how Odoo can transform your business in weeks, not months.",
-    "home.cta.btn1": "Book Consultation",
-    "home.cta.btn2": "View Portfolio",
+      "clients.kicker": "Clients",
+      "clients.title": "Nine companies.",
+      "clients.lede": "Companies the studio has worked with.",
+      "clients.note": "Egypt, Iraq, and Saudi Arabia. No other offices.",
 
-    // About
-    "about.hero.title": "About Nezam Systems",
-    "about.hero.subtitle": "We are a team of Odoo specialists, business analysts, and engineers passionate about building ERP systems that work — not just software that installs.",
-    "about.story.label": "Our Story",
-    "about.story.title": "From Vision to Verified Results",
-    "about.story.p1": "Nezam Systems was founded in 2015 with a clear purpose: make enterprise-grade ERP accessible to growing businesses in the Middle East and North Africa. We saw companies struggling with fragmented spreadsheets, outdated legacy systems, and consultants who didn't understand local compliance requirements.",
-    "about.story.p2": "Today, we serve clients across manufacturing, retail, hospitality, and professional services — delivering Odoo solutions that are configured for Arabic workflows, regional tax regulations, and the realities of on-the-ground operations.",
-    "about.story.p3": "Our name — Nezam (نظام) — means \"system\" in Arabic. It's both our identity and our promise: organized, reliable, integrated business systems.",
+      "closer.title": "If you have an Odoo problem, write to us.",
+      "closer.lede": "Call, WhatsApp, or email. It reaches us in Cairo.",
+      "closer.cta": "Contact",
 
-    "about.mission.title": "Mission",
-    "about.mission.desc": "Empower businesses with intelligent ERP solutions that simplify complexity and unlock growth.",
-    "about.vision.title": "Vision",
-    "about.vision.desc": "Be the most trusted Odoo partner in the MENA region, known for delivery excellence and lasting partnerships.",
-    "about.values.title": "Core Values",
-    "about.value1.title": "Precision",
-    "about.value1.desc": "Every configuration, every line of code — built with attention to detail.",
-    "about.value2.title": "Partnership",
-    "about.value2.desc": "We succeed when our clients succeed. Long-term relationships over quick wins.",
-    "about.value3.title": "Transparency",
-    "about.value3.desc": "Clear timelines, honest scoping, and no hidden costs.",
-    "about.value4.title": "Innovation",
-    "about.value4.desc": "Continuous learning — staying ahead of Odoo releases and industry trends.",
+      "footer.blurb": "Odoo modules, written in Cairo.",
+      "footer.visit": "Visit",
+      "footer.contact": "Contact",
+      "footer.rights": "© {year} Nezam.",
+      "footer.github": "Nezam on GitHub",
+      "footer.facebook": "Nezam on Facebook",
+      "footer.linkedin": "Nezam on LinkedIn",
+      "footer.youtube": "Nezam on YouTube",
+      "contact.profiles": "Profiles",
+      "crumb.label": "Breadcrumb",
 
-    "about.team.label": "Our Approach",
-    "about.team.title": "How We Work",
-    "about.team.subtitle": "A proven methodology refined over 120+ projects.",
-    "about.approach1.title": "Discover",
-    "about.approach1.desc": "Deep-dive workshops to map your processes, pain points, and success criteria.",
-    "about.approach2.title": "Design",
-    "about.approach2.desc": "Solution blueprint with module mapping, integration architecture, and timeline.",
-    "about.approach3.title": "Deliver",
-    "about.approach3.desc": "Agile sprints with regular demos, UAT cycles, and structured go-live.",
-    "about.approach4.title": "Support",
-    "about.approach4.desc": "Post-launch hypercare, training refreshers, and continuous improvement.",
+      "about.kicker": "About",
+      "about.title": "Nezam, an Odoo studio in Cairo.",
+      "about.p1": "Nezam (نظام) is the Arabic word for system. We took it as the name because the work is making Odoo fit a real company.",
+      "about.p2": "The studio opened in Cairo in 2022. It is two people today: Ayman Gamal, founder and Odoo developer, and one colleague. We plan to grow. We have not grown past that yet.",
+      "about.p3": "We are not an Odoo partner. We write custom modules for clients, and we publish our own apps on the Odoo App Store.",
+      "about.fact.founded": "Founded",
+      "about.fact.founded.v": "2022",
+      "about.fact.place": "Place",
+      "about.fact.place.v": "Cairo, Egypt",
+      "about.fact.people": "People",
+      "about.fact.people.v": "2",
+      "about.fact.founder": "Founder",
+      "about.fact.founder.v": "Ayman Gamal",
+      "about.fact.role": "Role",
+      "about.fact.role.v": "Odoo developer",
+      "about.fact.apps": "Apps",
+      "about.fact.apps.v": "60+ on the Odoo App Store",
+      "about.link": "How a job runs",
 
-    // Services page
-    "services.hero.title": "Our Services",
-    "services.hero.subtitle": "Comprehensive Odoo services designed to take you from planning to production — and keep you running smoothly.",
-    "services.process.label": "Our Process",
-    "services.process.title": "Structured. Transparent. Proven.",
-    "services.process.subtitle": "Every engagement follows our four-phase delivery framework.",
+      "services.kicker": "Services",
+      "services.title": "Odoo services from Nezam.",
+      "services.lede": "Taken from the services block at the end of our module descriptions on the Odoo App Store. A few older apps print a shorter block. This is the full set.",
+      "services.cta": "Ask about a job",
 
-    "service.customization.full": "We extend Odoo's native capabilities to fit your exact business logic. From custom fields and automated workflows to bespoke reports and dashboards — our developers build on Odoo's framework while maintaining upgrade compatibility.",
-    "service.customization.f1": "Custom module development",
-    "service.customization.f2": "Workflow automation & approvals",
-    "service.customization.f3": "Advanced reporting & BI dashboards",
-    "service.customization.f4": "UI/UX customization",
+      "products.kicker": "Apps",
+      "products.title": "Nezam apps for Odoo.",
+      "products.lede": "Every module we currently publish there. Prices are USD, as shown on the store on 16 December 2026.",
+      "products.search": "Search apps",
+      "products.filter.all": "All",
+      "products.filter.free": "Free",
+      "products.filter.paid": "Paid",
+      "products.free": "Free",
+      "products.view": "Odoo Apps",
+      "products.empty": "Nothing matches.",
+      "products.showing": "Showing {n}",
+      "products.store": "Open the store listing",
 
-    "service.implementation.full": "Our implementation methodology minimizes disruption while maximizing adoption. We handle everything from environment setup and data cleansing to user training and go-live support.",
-    "service.implementation.f1": "Requirements gathering & gap analysis",
-    "service.implementation.f2": "Phased rollout planning",
-    "service.implementation.f3": "Data import & validation",
-    "service.implementation.f4": "User training & documentation",
+      "portfolio.kicker": "Clients",
+      "portfolio.title": "Odoo clients of Nezam.",
+      "portfolio.lede": "The logos and the places are the ones we work with. We are not writing case studies on top of them.",
+      "portfolio.filter.all": "All",
+      "portfolio.filter.food": "Food",
+      "portfolio.filter.retail": "Retail",
+      "portfolio.filter.manufacturing": "Manufacturing",
+      "portfolio.filter.services": "Services",
+      "place.eg": "Egypt",
+      "place.iq": "Iraq",
+      "place.sa": "Saudi Arabia",
+      "client.1": "Al Modlal",
+      "client.2": "Cheeks",
+      "client.3": "Alpha Gym",
+      "client.4": "Abdala Store",
+      "client.5": "Alsidra",
+      "client.6": "Sedal",
+      "client.7": "Laportes Doors",
+      "client.8": "WBM Doors",
+      "client.9": "Crystal Line",
 
-    "service.support.full": "Keep your Odoo running at peak performance with our dedicated support packages. We offer tiered SLAs, proactive system health checks, and a responsive helpdesk staffed by certified consultants.",
-    "service.support.f1": "24/7 critical issue response",
-    "service.support.f2": "Version upgrades & patching",
-    "service.support.f3": "Performance optimization",
-    "service.support.f4": "Monthly health reports",
+      "contact.kicker": "Contact",
+      "contact.title": "Contact Nezam about Odoo.",
+      "contact.lede": "The form does not send anything by itself. It opens WhatsApp or your email app with the message filled in.",
+      "contact.email": "Email",
+      "contact.phone": "Phone",
+      "contact.whatsapp": "WhatsApp",
+      "contact.place": "Place",
+      "contact.place.v": "Cairo, Egypt",
+      "contact.form.name": "Name",
+      "contact.form.email": "Email",
+      "contact.form.phone": "Phone",
+      "contact.form.service": "Service",
+      "contact.form.service.placeholder": "Choose",
+      "contact.form.unsure": "Not sure yet",
+      "contact.form.message": "Message",
+      "contact.form.whatsapp": "Open WhatsApp",
+      "contact.form.emailbtn": "Open email",
+      "contact.opened.whatsapp": "WhatsApp is open with your message. It is not delivered until you press send there.",
+      "contact.opened.email": "Your email app should open with this message. It is not delivered until you send it.",
+      "contact.blocked": "The browser blocked the new tab. Use the link below.",
+      "contact.blocked.link": "Open WhatsApp",
+      "contact.subject": "Message from the Nezam website"
+    },
 
-    "service.migration.full": "Moving from SAP, Oracle, QuickBooks, or an older Odoo version? Our migration team ensures zero data loss with thorough mapping, validation, and parallel-run testing before cutover.",
-    "service.migration.f1": "Legacy system data extraction",
-    "service.migration.f2": "Field mapping & transformation",
-    "service.migration.f3": "Parallel run & reconciliation",
-    "service.migration.f4": "Odoo version upgrades (v14→v17+)",
+    ar: {
+      "nav.home": "الرئيسية",
+      "nav.about": "عن المكتب",
+      "nav.services": "الخدمات",
+      "nav.products": "التطبيقات",
+      "nav.portfolio": "العملاء",
+      "nav.contact": "تواصل",
+      "nav.brand": "نظام",
+      "nav.open": "فتح القائمة",
+      "nav.close": "إغلاق القائمة",
+      "nav.theme.dark": "التبديل إلى الداكن",
+      "nav.theme.light": "التبديل إلى الفاتح",
+      "skip": "تجاوز إلى المحتوى",
 
-    "service.integration.full": "Odoo doesn't work in isolation. We connect your ERP with the tools your team already uses — e-commerce platforms, payment processors, shipping carriers, biometric devices, and custom APIs.",
-    "service.integration.f1": "E-commerce (Shopify, WooCommerce)",
-    "service.integration.f2": "Payment gateways (Stripe, PayPal, local banks)",
-    "service.integration.f3": "Shipping & logistics APIs",
-    "service.integration.f4": "REST/XML-RPC custom integrations",
+      "hero.kicker": "مكتب أودو · القاهرة",
+      "hero.title1": "نظام Nezam",
+      "hero.title2": "يكتب وحدات Odoo في القاهرة.",
+      "hero.lede": "المكتب من شخصين. أيمن جمال وزميل واحد يبنيان وحدات أودو حسب الطلب منذ 2022، وينشران تطبيقات على متجر تطبيقات أودو. اسمنا «نظام».",
+      "hero.cta.apps": "التطبيقات",
+      "hero.cta.contact": "راسلنا",
+      "stat.founded.value": "2022",
+      "stat.founded.label": "التأسيس في القاهرة",
+      "stat.apps.value": "+60",
+      "stat.apps.label": "تطبيقًا على متجر أودو",
+      "stat.clients.value": "9",
+      "stat.clients.label": "عملاء في هذا الموقع",
 
-    "service.consultancy.full": "Not sure if Odoo is right for you? Our consultants provide independent, vendor-neutral advice on ERP selection, process optimization, and digital transformation strategy.",
-    "service.consultancy.f1": "ERP readiness assessment",
-    "service.consultancy.f2": "Business process re-engineering",
-    "service.consultancy.f3": "Module selection & licensing guidance",
-    "service.consultancy.f4": "ROI analysis & business case development",
+      "work.kicker": "كيف نعمل",
+      "work.title": "أربع خطوات، ثم الكود.",
+      "work.lede": "تتكلم مع من يكتب الوحدة. لا يوجد مدير حساب في الوسط.",
+      "work.1.title": "نسمع",
+      "work.1.text": "تقول لنا أين تقف المشكلة. وإذا رغبت، نطّلع على قاعدة البيانات معك.",
+      "work.2.title": "نتفق",
+      "work.2.text": "نكتب ما سنبنيه وتكلفته قبل أن نبدأ.",
+      "work.3.title": "نبني",
+      "work.3.text": "ترى الوحدة وهي تُكتب، لا في آخر يوم فقط.",
+      "work.4.title": "نسلّم",
+      "work.4.text": "نثبّتها، نشرحها معك، ونرد إذا ظهر شيء غير مضبوط.",
 
-    // Portfolio
-    "portfolio.hero.title": "Our Portfolio",
-    "portfolio.hero.subtitle": "Selected projects showcasing our expertise across industries and Odoo modules.",
-    "portfolio.filter.all": "All",
-    "portfolio.filter.manufacturing": "Manufacturing",
-    "portfolio.filter.retail": "Retail",
-    "portfolio.filter.food": "Food & Beverage",
-    "portfolio.filter.services": "Services",
+      "home.services.kicker": "الخدمات",
+      "home.services.title": "ما يمكن أن تستأجرنا له.",
+      "home.services.lede": "نفس القائمة التي نضعها في آخر صفحات تطبيقاتنا على متجر أودو.",
+      "home.services.link": "ماذا تعني كل خدمة",
 
-    // Products
-    "products.hero.title": "Our Products",
-    "products.hero.subtitle": "Official Nezam modules on the Odoo Apps Store — ready to install and extend your Odoo system.",
-    "products.filter.all": "All",
-    "products.filter.free": "Free",
-    "products.filter.paid": "Paid",
-    "products.count": "34 modules available",
-    "products.cta.title": "Need a Custom Module?",
-    "products.cta.subtitle": "We build tailored Odoo extensions for your unique business requirements.",
-    "products.cta.btn": "Contact Us",
+      "svc.1.title": "تخصيص أودو",
+      "svc.2.title": "تنفيذ أودو",
+      "svc.3.title": "دعم أودو",
+      "svc.4.title": "ترحيل أودو",
+      "svc.5.title": "تدريب أودو",
+      "svc.6.title": "ربط أودو",
+      "svc.7.title": "استشارات أودو",
+      "svc.8.title": "تراخيص أودو",
+      "svc.9.title": "استئجار مطور أودو",
+      "svc.1.text": "وحدات وتعديلات حتى يعمل أودو بالطريقة التي تعمل بها الشركة.",
+      "svc.2.text": "تثبيت أودو وضبطه، والبقاء حتى يبدأ الناس باستخدامه.",
+      "svc.3.text": "إصلاح الأعطال والتعديلات الصغيرة بعد تشغيل النظام.",
+      "svc.4.text": "نقل قاعدة بيانات أودو إلى إصدار أحدث، أو إدخال بيانات موجودة إلى أودو.",
+      "svc.5.text": "شرح عملي لمن سيستخدمون ما بنيناه.",
+      "svc.6.text": "وصل أودو بنظام آخر تعمل به الشركة.",
+      "svc.7.text": "ننظر في المشكلة ونقول بصراحة ما يستحق أن يُبنى.",
+      "svc.8.text": "المساعدة في تحديد إصدار أودو وعدد المستخدمين.",
+      "svc.9.text": "يمكن استئجار المكتب لكتابة وحدة، أو للعمل داخل قاعدة البيانات.",
 
-    "project.1.title": "Al Modlal Restaurant",
-    "project.1.desc": "Integrated restaurant management system with POS and inventory.",
-    "project.1.location": "🇪🇬 Egypt",
-    "project.2.title": "Cheeks Restaurant",
-    "project.2.desc": "Advanced POS system with order and delivery management.",
-    "project.2.location": "🇪🇬 Egypt",
-    "project.3.title": "Alpha Gym",
-    "project.3.desc": "Member subscriptions, trainers, and scheduling management system.",
-    "project.3.location": "🇪🇬 Egypt",
-    "project.4.title": "Abdala Store",
-    "project.4.desc": "Sports equipment store with integrated e-commerce system.",
-    "project.4.location": "🇪🇬 Egypt",
-    "project.5.title": "Alsidra Factory",
-    "project.5.desc": "Integrated manufacturing management with production tracking.",
-    "project.5.location": "🇮🇶 Iraq",
-    "project.6.title": "Sedal Factory",
-    "project.6.desc": "Comprehensive ERP system for factory operations management.",
-    "project.6.location": "🇸🇦 Saudi Arabia",
-    "project.7.title": "Laportes Doors",
-    "project.7.desc": "Door factory with production and inventory management system.",
-    "project.7.location": "🇸🇦 Saudi Arabia",
-    "project.8.title": "WBM Doors",
-    "project.8.desc": "Integrated system for door factory management.",
-    "project.8.location": "🇸🇦 Saudi Arabia",
-    "project.9.title": "Crystal Line",
-    "project.9.desc": "Auto service center with workshop and customer management system.",
-    "project.9.location": "🇸🇦 Saudi Arabia",
+      "clients.kicker": "العملاء",
+      "clients.title": "تسع شركات.",
+      "clients.lede": "شركات عمل معها المكتب.",
+      "clients.note": "مصر والعراق والسعودية. لا مكاتب أخرى.",
 
-    // Contact
-    "contact.hero.title": "Contact Us",
-    "contact.hero.subtitle": "Tell us about your project. We'll respond within one business day.",
-    "contact.info.title": "Get in Touch",
-    "contact.info.desc": "Whether you're starting fresh or upgrading an existing system, our team is ready to help.",
-    "contact.email.label": "Email",
-    "contact.email.value": "info@nezamsystems.com",
-    "contact.phone.label": "Phone",
-    "contact.phone.value": "+20 100 000 0000",
-    "contact.office.label": "Head Office",
-    "contact.office.value": "Cairo, Egypt · Dubai, UAE",
-    "contact.hours.label": "Business Hours",
-    "contact.hours.value": "Sun – Thu, 9:00 AM – 6:00 PM (GMT+2)",
+      "closer.title": "إذا عندك مشكلة في أودو، راسلنا.",
+      "closer.lede": "اتصل، أو واتساب، أو بريد. تصلنا في القاهرة.",
+      "closer.cta": "تواصل",
 
-    "contact.form.name": "Full Name",
-    "contact.form.email": "Email Address",
-    "contact.form.phone": "Phone Number",
-    "contact.form.service": "Service Interested In",
-    "contact.form.service.placeholder": "Select a service",
-    "contact.form.message": "Tell Us About Your Project",
-    "contact.form.submit": "Send Message",
-    "contact.form.success": "Thank you! Your message has been sent. We'll be in touch soon.",
+      "footer.blurb": "وحدات أودو تُكتب في القاهرة.",
+      "footer.visit": "الصفحات",
+      "footer.contact": "التواصل",
+      "footer.rights": "© {year} نظام.",
+      "footer.github": "نظام Nezam على GitHub",
+      "footer.facebook": "نظام Nezam على فيسبوك",
+      "footer.linkedin": "نظام Nezam على LinkedIn",
+      "footer.youtube": "نظام Nezam على YouTube",
+      "contact.profiles": "الحسابات",
+      "crumb.label": "مسار الصفحة",
 
-    // Footer
-    "footer.desc": "Nezam Systems — your trusted partner for Odoo ERP solutions across the MENA region. Systems that work, partnerships that last.",
-    "footer.quick": "Quick Links",
-    "footer.services": "Services",
-    "footer.contact": "Contact",
-    "footer.rights": "© 2024 Nezam Systems. All rights reserved.",
-    "footer.tagline": "Systems & Solutions"
-  },
+      "about.kicker": "عن المكتب",
+      "about.title": "نظام Nezam، مكتب Odoo في القاهرة.",
+      "about.p1": "Nezam وبالعربية «نظام»، وهي الكلمة التي تصف الشغل: جعل أودو يناسب شركة حقيقية.",
+      "about.p2": "افتُتح المكتب في القاهرة سنة 2022. الفريق اليوم شخصان: أيمن جمال، المؤسس ومطور أودو، وزميل واحد. ننوي أن نكبر، ولم نتجاوز هذا العدد بعد.",
+      "about.p3": "لسنا شركاء لـ Odoo. نكتب وحدات خاصة للعملاء، وننشر تطبيقاتنا على متجر تطبيقات أودو.",
+      "about.fact.founded": "التأسيس",
+      "about.fact.founded.v": "2022",
+      "about.fact.place": "المكان",
+      "about.fact.place.v": "القاهرة، مصر",
+      "about.fact.people": "الفريق",
+      "about.fact.people.v": "2",
+      "about.fact.founder": "المؤسس",
+      "about.fact.founder.v": "أيمن جمال",
+      "about.fact.role": "الدور",
+      "about.fact.role.v": "مطور أودو",
+      "about.fact.apps": "التطبيقات",
+      "about.fact.apps.v": "+60 على متجر تطبيقات أودو",
+      "about.link": "كيف يسير العمل",
 
-  ar: {
-    // Nav
-    "nav.home": "الرئيسية",
-    "nav.about": "من نحن",
-    "nav.services": "خدماتنا",
-    "nav.products": "المنتجات",
-    "nav.portfolio": "أعمالنا",
-    "nav.contact": "تواصل معنا",
-    "nav.brand": "نظام سيستمز",
+      "services.kicker": "الخدمات",
+      "services.title": "خدمات Odoo من نظام Nezam.",
+      "services.lede": "مأخوذة من خانة الخدمات في آخر وصف وحداتنا على متجر تطبيقات أودو. بعض التطبيقات الأقدم تعرض قائمة أقصر. هذه هي القائمة الكاملة.",
+      "services.cta": "اسأل عن عمل",
 
-    // Hero
-    "hero.badge": "شريك Odoo الذهبي · متخصصون في ERP",
-    "hero.title": "حوّل أعمالك مع",
-    "hero.titleHighlight": "حلول ERP الذكية",
-    "hero.subtitle": "تقدم نظام سيستمز تنفيذ وتخصيص ودعم Odoo الشامل — لمساعدة المصنعين وتجار التجزئة والمؤسسات في منطقة الشرق الأوسط وشمال أفريقيا على تبسيط العمليات والنمو بثقة.",
-    "hero.cta1": "استكشف خدماتنا",
-    "hero.cta2": "تواصل معنا",
-    "hero.stat1.value": "+120",
-    "hero.stat1.label": "مشروع منجز",
-    "hero.stat2.value": "+15",
-    "hero.stat2.label": "قطاع صناعي",
-    "hero.stat3.value": "98%",
-    "hero.stat3.label": "احتفاظ بالعملاء",
+      "products.kicker": "التطبيقات",
+      "products.title": "تطبيقات نظام Nezam لـ Odoo.",
+      "products.lede": "كل الوحدات التي ننشرها هناك الآن. الأسعار بالدولار الأمريكي كما ظهرت على المتجر في 16 ديسمبر 2026.",
+      "products.search": "ابحث في التطبيقات",
+      "products.filter.all": "الكل",
+      "products.filter.free": "مجاني",
+      "products.filter.paid": "مدفوع",
+      "products.free": "مجاني",
+      "products.view": "متجر أودو",
+      "products.empty": "لا توجد نتيجة.",
+      "products.showing": "المعروض {n}",
+      "products.store": "فتح القائمة على المتجر",
 
-    // Home sections
-    "home.why.label": "لماذا نظام",
-    "home.why.title": "مصمم لتحديات الأعمال الحقيقية",
-    "home.why.subtitle": "لا نكتفي بتثبيت البرمجيات — بل نبني أنظمة تناسب طريقة عمل فريقك فعلياً.",
-    "home.why.card1.title": "خبرة صناعية",
-    "home.why.card1.desc": "خبرة عميقة في التصنيع والتجزئة والضيافة واللوجستيات — قطاعات يحقق فيها Odoo عائداً ملموساً.",
-    "home.why.card2.title": "تسليم شامل",
-    "home.why.card2.desc": "من الاكتشاف والتخطيط إلى الإطلاق والدعم المستمر — فريق واحد يتولى رحلة ERP بالكامل.",
-    "home.why.card3.title": "محلي وعالمي",
-    "home.why.card3.desc": "تنفيذ بالعربية مع معايير دولية — ضريبة القيمة المضافة والفوترة الإلكترونية وتعدد العملات.",
+      "portfolio.kicker": "العملاء",
+      "portfolio.title": "عملاء Odoo لدى نظام Nezam.",
+      "portfolio.lede": "الشعارات والأماكن للشركات التي نعمل معها. لا نكتب فوقها دراسات حالة.",
+      "portfolio.filter.all": "الكل",
+      "portfolio.filter.food": "أغذية",
+      "portfolio.filter.retail": "تجزئة",
+      "portfolio.filter.manufacturing": "تصنيع",
+      "portfolio.filter.services": "خدمات",
+      "place.eg": "مصر",
+      "place.iq": "العراق",
+      "place.sa": "السعودية",
+      "client.1": "المدلل",
+      "client.2": "Cheeks",
+      "client.3": "Alpha Gym",
+      "client.4": "Abdala Store",
+      "client.5": "Alsidra",
+      "client.6": "Sedal",
+      "client.7": "Laportes Doors",
+      "client.8": "WBM Doors",
+      "client.9": "Crystal Line",
 
-    "home.services.label": "خدماتنا",
-    "home.services.title": "قدرات Odoo المتكاملة",
-    "home.services.subtitle": "ست خدمات أساسية تغطي كل مراحل دورة حياة ERP.",
-    "home.services.link": "عرض جميع الخدمات",
-    "service.customization.title": "التخصيص",
-    "service.customization.desc": "تخصيص وحدات Odoo لتتوافق مع سير عملك وتقاريرك وقواعد عملك الفريدة.",
-    "service.implementation.title": "التنفيذ",
-    "service.implementation.desc": "إطلاق منظم مع ترحيل البيانات وتدريب المستخدمين واستراتيجيات الإطلاق المرحلي.",
-    "service.support.title": "الدعم",
-    "service.support.desc": "دعم مخصص باتفاقية مستوى خدمة مع مراقبة استباقية وحل سريع للمشكلات.",
-    "service.migration.title": "الترحيل",
-    "service.migration.desc": "انتقال سلس من ERP قديم أو جداول بيانات أو إصدارات Odoo أقدم.",
-    "service.integration.title": "التكامل",
-    "service.integration.desc": "ربط Odoo ببوابات الدفع والتجارة الإلكترونية وأجهزة IoT وواجهات API.",
-    "service.consultancy.title": "الاستشارات",
-    "service.consultancy.desc": "استشارات ERP استراتيجية — رسم العمليات واختيار الوحدات وخرائط التحول الرقمي.",
-
-    "home.milestones.label": "رحلتنا",
-    "home.milestones.title": "محطات تعرّفنا",
-    "home.milestones.subtitle": "سجل حافل من النمو والابتكار ونجاح العملاء.",
-    "milestone.2015.year": "2015",
-    "milestone.2015.title": "التأسيس",
-    "milestone.2015.desc": "تأسست نظام سيستمز بهدف جعل ERP متاحاً للشركات في منطقة الشرق الأوسط وشمال أفريقيا.",
-    "milestone.2018.year": "2018",
-    "milestone.2018.title": "شراكة Odoo",
-    "milestone.2018.desc": "أصبحنا شريك Odoo رسمياً ووسّعنا فريق الاستشاريين المعتمدين.",
-    "milestone.2021.year": "2021",
-    "milestone.2021.title": "+100 مشروع",
-    "milestone.2021.desc": "تجاوزنا 100 تنفيذ ناجح في قطاعات التصنيع والتجزئة.",
-    "milestone.2024.year": "2024",
-    "milestone.2024.title": "التوسع الإقليمي",
-    "milestone.2024.desc": "افتتحنا عمليات في الإمارات والسعودية ومصر بحلول محلية بالعربية.",
-
-    "home.partners.label": "يثق بنا قادة الصناعة",
-    "partner.odoo": "Odoo",
-    "partner.microsoft": "Microsoft Azure",
-    "partner.aws": "Amazon AWS",
-    "partner.stripe": "Stripe",
-    "partner.woocommerce": "WooCommerce",
-    "partner.shopify": "Shopify",
-    "partner.zatca": "فوترة ZATCA",
-    "partner.eta": "مصلحة الضرائب المصرية",
-
-    "home.cta.title": "مستعد لتحديث عملياتك؟",
-    "home.cta.subtitle": "احجز استشارة مجانية واكتشف كيف يمكن لـ Odoo تحويل أعمالك في أسابيع لا أشهر.",
-    "home.cta.btn1": "احجز استشارة",
-    "home.cta.btn2": "عرض الأعمال",
-
-    // About
-    "about.hero.title": "من نحن — نظام سيستمز",
-    "about.hero.subtitle": "نحن فريق من متخصصي Odoo ومحللي الأعمال والمهندسين شغوفين ببناء أنظمة ERP تعمل — وليس مجرد برمجيات تُثبَّت.",
-    "about.story.label": "قصتنا",
-    "about.story.title": "من الرؤية إلى نتائج مثبتة",
-    "about.story.p1": "تأسست نظام سيستمز عام 2015 بهدف واضح: جعل ERP على مستوى المؤسسات متاحاً للشركات النامية في الشرق الأوسط وشمال أفريقيا. رأينا شركات تعاني من جداول بيانات مجزأة وأنظمة قديمة ومستشارين لا يفهمون متطلبات الامتثال المحلية.",
-    "about.story.p2": "اليوم نخدم عملاء في التصنيع والتجزئة والضيافة والخدمات المهنية — نقدم حلول Odoo مُعدّة لسير العمل العربي واللوائح الضريبية الإقليمية وواقع العمليات الميدانية.",
-    "about.story.p3": "اسمنا — نظام — يعكس هويتنا ووعدنا: أنظمة أعمال منظمة وموثوقة ومتكاملة.",
-
-    "about.mission.title": "مهمتنا",
-    "about.mission.desc": "تمكين الشركات بحلول ERP ذكية تبسّط التعقيد وتفتح آفاق النمو.",
-    "about.vision.title": "رؤيتنا",
-    "about.vision.desc": "أن نكون شريك Odoo الأكثر ثقة في منطقة الشرق الأوسط وشمال أفريقيا، معروفين بالتميز في التسليم والشراكات الدائمة.",
-    "about.values.title": "قيمنا الأساسية",
-    "about.value1.title": "الدقة",
-    "about.value1.desc": "كل إعداد، كل سطر برمجي — مبني باهتمام بالتفاصيل.",
-    "about.value2.title": "الشراكة",
-    "about.value2.desc": "ننجح عندما ينجح عملاؤنا. علاقات طويلة الأمد أولاً.",
-    "about.value3.title": "الشفافية",
-    "about.value3.desc": "جداول زمنية واضحة ونطاق صادق بدون تكاليف مخفية.",
-    "about.value4.title": "الابتكار",
-    "about.value4.desc": "تعلم مستمر — مواكبة إصدارات Odoo واتجاهات الصناعة.",
-
-    "about.team.label": "منهجيتنا",
-    "about.team.title": "كيف نعمل",
-    "about.team.subtitle": "منهجية مثبتة طُورت عبر أكثر من 120 مشروعاً.",
-    "about.approach1.title": "اكتشاف",
-    "about.approach1.desc": "ورش عمل معمقة لرسم عملياتك ونقاط الألم ومعايير النجاح.",
-    "about.approach2.title": "تصميم",
-    "about.approach2.desc": "مخطط الحل مع رسم الوحدات وهندسة التكامل والجدول الزمني.",
-    "about.approach3.title": "تسليم",
-    "about.approach3.desc": "سباقات تطوير رشيقة مع عروض منتظمة ودورات اختبار المستخدم وإطلاق منظم.",
-    "about.approach4.title": "دعم",
-    "about.approach4.desc": "رعاية ما بعد الإطلاق وتحديث التدريب والتحسين المستمر.",
-
-    // Services page
-    "services.hero.title": "خدماتنا",
-    "services.hero.subtitle": "خدمات Odoo شاملة مصممة لنقلك من التخطيط إلى الإنتاج — مع دعم مستمر لضمان استقرار التشغيل.",
-    "services.process.label": "عمليتنا",
-    "services.process.title": "منظمة. شفافة. مثبتة.",
-    "services.process.subtitle": "كل مشروع يتبع إطار التسليم رباعي المراحل.",
-
-    "service.customization.full": "نوسّع قدرات Odoo الأصلية لتناسب منطق عملك بالضبط. من حقول مخصصة وسير عمل آلي إلى تقارير ولوحات معلومات — مطورونا يبنون على إطار Odoo مع الحفاظ على التوافق مع التحديثات.",
-    "service.customization.f1": "تطوير وحدات مخصصة",
-    "service.customization.f2": "أتمتة سير العمل والموافقات",
-    "service.customization.f3": "تقارير متقدمة ولوحات BI",
-    "service.customization.f4": "تخصيص واجهة المستخدم",
-
-    "service.implementation.full": "منهجية التنفيذ لدينا تقلل الاضطراب وتزيد التبني. نتولى كل شيء من إعداد البيئة وتنظيف البيانات إلى تدريب المستخدمين ودعم الإطلاق.",
-    "service.implementation.f1": "جمع المتطلبات وتحليل الفجوات",
-    "service.implementation.f2": "تخطيط الإطلاق المرحلي",
-    "service.implementation.f3": "استيراد البيانات والتحقق",
-    "service.implementation.f4": "تدريب المستخدمين والتوثيق",
-
-    "service.support.full": "حافظ على Odoo يعمل بأعلى كفاءة مع باقات الدعم المخصصة. نقدم اتفاقيات مستوى خدمة متدرجة وفحوصات صحية استباقية ومكتب مساعدة سريع الاستجابة.",
-    "service.support.f1": "استجابة 24/7 للمشكلات الحرجة",
-    "service.support.f2": "ترقيات الإصدارات والتصحيحات",
-    "service.support.f3": "تحسين الأداء",
-    "service.support.f4": "تقارير صحية شهرية",
-
-    "service.migration.full": "تنتقل من SAP أو Oracle أو QuickBooks أو إصدار Odoo أقدم؟ فريق الترحيل يضمن عدم فقدان البيانات مع ربط شامل وتحقق واختبار تشغيل متوازٍ قبل التحويل النهائي.",
-    "service.migration.f1": "استخراج بيانات الأنظمة القديمة",
-    "service.migration.f2": "ربط الحقول والتحويل",
-    "service.migration.f3": "تشغيل متوازٍ وتسوية",
-    "service.migration.f4": "ترقيات Odoo (v14→v17+)",
-
-    "service.integration.full": "Odoo لا يعمل بمعزل. نربط ERP بالأدوات التي يستخدمها فريقك — منصات التجارة الإلكترونية ومعالجات الدفع وشركات الشحن وأجهزة البصمة وواجهات برمجة مخصصة.",
-    "service.integration.f1": "التجارة الإلكترونية (Shopify, WooCommerce)",
-    "service.integration.f2": "بوابات الدفع (Stripe, PayPal, بنوك محلية)",
-    "service.integration.f3": "APIs الشحن واللوجستيات",
-    "service.integration.f4": "تكاملات REST/XML-RPC مخصصة",
-
-    "service.consultancy.full": "لست متأكداً إذا Odoo مناسب لك؟ مستشارونا يقدمون نصائح مستقلة ومحايدة حول اختيار ERP وتحسين العمليات واستراتيجية التحول الرقمي.",
-    "service.consultancy.f1": "تقييم جاهزية ERP",
-    "service.consultancy.f2": "إعادة هندسة العمليات",
-    "service.consultancy.f3": "اختيار الوحدات وإرشاد الترخيص",
-    "service.consultancy.f4": "تحليل العائد على الاستثمار وإعداد دراسة الجدوى",
-
-    // Portfolio
-    "portfolio.hero.title": "أعمالنا",
-    "portfolio.hero.subtitle": "مشاريع مختارة تعرض خبرتنا عبر الصناعات ووحدات Odoo.",
-    "portfolio.filter.all": "الكل",
-    "portfolio.filter.manufacturing": "التصنيع",
-    "portfolio.filter.retail": "التجزئة",
-    "portfolio.filter.food": "الأغذية والمشروبات",
-    "portfolio.filter.services": "الخدمات",
-
-    // Products
-    "products.hero.title": "منتجاتنا",
-    "products.hero.subtitle": "وحدات Nezam الرسمية على متجر Odoo Apps — جاهزة للتثبيت وتوسيع نظام Odoo الخاص بك.",
-    "products.filter.all": "الكل",
-    "products.filter.free": "مجاني",
-    "products.filter.paid": "مدفوع",
-    "products.count": "34 وحدة متاحة",
-    "products.cta.title": "تحتاج وحدة مخصصة؟",
-    "products.cta.subtitle": "نبني امتدادات Odoo مخصصة لمتطلبات عملك الفريدة.",
-    "products.cta.btn": "تواصل معنا",
-
-    "project.1.title": "مطعم المدلل",
-    "project.1.desc": "نظام إدارة متكامل للمطعم يشمل نقاط البيع والمخزون.",
-    "project.1.location": "🇪🇬 مصر",
-    "project.2.title": "Cheeks Restaurant",
-    "project.2.desc": "نظام POS متطور مع إدارة الطلبات والتوصيل.",
-    "project.2.location": "🇪🇬 مصر",
-    "project.3.title": "Alpha Gym",
-    "project.3.desc": "نظام إدارة اشتراكات الأعضاء والمدربين والجدولة.",
-    "project.3.location": "🇪🇬 مصر",
-    "project.4.title": "Abdalastore",
-    "project.4.desc": "متجر أدوات رياضية مع نظام تجارة إلكترونية متكامل.",
-    "project.4.location": "🇪🇬 مصر",
-    "project.5.title": "مصنع Alsidra",
-    "project.5.desc": "نظام إدارة تصنيع متكامل مع تتبع الإنتاج.",
-    "project.5.location": "🇮🇶 العراق",
-    "project.6.title": "مصنع Sedal",
-    "project.6.desc": "نظام ERP شامل لإدارة عمليات المصنع.",
-    "project.6.location": "🇸🇦 السعودية",
-    "project.7.title": "Laportes Doors",
-    "project.7.desc": "مصنع أبواب مع نظام إدارة الإنتاج والمخزون.",
-    "project.7.location": "🇸🇦 السعودية",
-    "project.8.title": "WBM Doors",
-    "project.8.desc": "نظام متكامل لإدارة مصنع الأبواب.",
-    "project.8.location": "🇸🇦 السعودية",
-    "project.9.title": "Crystal Line",
-    "project.9.desc": "مركز صيانة سيارات مع نظام إدارة الورشة والعملاء.",
-    "project.9.location": "🇸🇦 السعودية",
-
-    // Contact
-    "contact.hero.title": "تواصل معنا",
-    "contact.hero.subtitle": "أخبرنا عن مشروعك. سنرد خلال يوم عمل واحد.",
-    "contact.info.title": "تواصل معنا",
-    "contact.info.desc": "سواء كنت تبدأ من الصفر أو ترقي نظاماً موجوداً، فريقنا جاهز للمساعدة.",
-    "contact.email.label": "البريد الإلكتروني",
-    "contact.email.value": "info@nezamsystems.com",
-    "contact.phone.label": "الهاتف",
-    "contact.phone.value": "+20 100 000 0000",
-    "contact.office.label": "المقر الرئيسي",
-    "contact.office.value": "القاهرة، مصر · دبي، الإمارات",
-    "contact.hours.label": "ساعات العمل",
-    "contact.hours.value": "الأحد – الخميس، 9:00 – 18:00 (GMT+2)",
-
-    "contact.form.name": "الاسم الكامل",
-    "contact.form.email": "البريد الإلكتروني",
-    "contact.form.phone": "رقم الهاتف",
-    "contact.form.service": "الخدمة المطلوبة",
-    "contact.form.service.placeholder": "اختر خدمة",
-    "contact.form.message": "أخبرنا عن مشروعك",
-    "contact.form.submit": "إرسال الرسالة",
-    "contact.form.success": "شكراً! تم إرسال رسالتك. سنتواصل معك قريباً.",
-
-    // Footer
-    "footer.desc": "نظام سيستمز — شريكك الموثوق لحلول Odoo ERP في منطقة الشرق الأوسط وشمال أفريقيا. أنظمة تعمل، شراكات تدوم.",
-    "footer.quick": "روابط سريعة",
-    "footer.services": "الخدمات",
-    "footer.contact": "تواصل",
-    "footer.rights": "© 2024 نظام سيستمز. جميع الحقوق محفوظة.",
-    "footer.tagline": "أنظمة وحلول"
-  }
-};
-
-function getLang() {
-  return localStorage.getItem("nezam-lang") || "en";
-}
-
-function setLang(lang) {
-  localStorage.setItem("nezam-lang", lang);
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  applyTranslations(lang);
-  updateLangToggle(lang);
-  if (typeof window.renderProducts === "function") {
-    window.renderProducts();
-  }
-}
-
-function applyTranslations(lang) {
-  const t = translations[lang] || translations.en;
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (t[key] !== undefined) {
-      el.textContent = t[key];
+      "contact.kicker": "تواصل",
+      "contact.title": "تواصل مع نظام Nezam بخصوص Odoo.",
+      "contact.lede": "النموذج لا يرسل شيئًا من نفسه. يفتح واتساب أو برنامج البريد والنص مكتوب جاهزًا.",
+      "contact.email": "البريد",
+      "contact.phone": "الهاتف",
+      "contact.whatsapp": "واتساب",
+      "contact.place": "المكان",
+      "contact.place.v": "القاهرة، مصر",
+      "contact.form.name": "الاسم",
+      "contact.form.email": "البريد",
+      "contact.form.phone": "الهاتف",
+      "contact.form.service": "الخدمة",
+      "contact.form.service.placeholder": "اختر",
+      "contact.form.unsure": "لم أحدد بعد",
+      "contact.form.message": "الرسالة",
+      "contact.form.whatsapp": "افتح واتساب",
+      "contact.form.emailbtn": "افتح البريد",
+      "contact.opened.whatsapp": "واتساب مفتوح ورسالتك مكتوبة فيه. لن تصلنا قبل أن تضغط إرسال هناك.",
+      "contact.opened.email": "يفترض أن يفتح برنامج البريد بهذه الرسالة. لن تصلنا قبل أن ترسلها.",
+      "contact.blocked": "المتصفح منع فتح اللسان. استخدم الرابط أدناه.",
+      "contact.blocked.link": "فتح واتساب",
+      "contact.subject": "رسالة من موقع نظام"
     }
-  });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-    const key = el.getAttribute("data-i18n-placeholder");
-    if (t[key] !== undefined) {
-      el.placeholder = t[key];
+  };
+
+  function getLang() {
+    return document.documentElement.lang === "ar" ? "ar" : "en";
+  }
+
+  function t(key, lang) {
+    const pack = translations[lang || getLang()] || translations.en;
+    const year = String(new Date().getFullYear());
+    const value = pack[key];
+    if (value === undefined) return translations.en[key] || "";
+    return value.replaceAll("{year}", year);
+  }
+
+  function applyTranslations(lang) {
+    const year = String(new Date().getFullYear());
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const pack = translations[lang] || translations.en;
+      if (pack[key] === undefined) return;
+      el.textContent = pack[key].replaceAll("{year}", year);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      const value = t(key, lang);
+      if (value) el.setAttribute("placeholder", value);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      const value = t(key, lang);
+      if (value) el.setAttribute("aria-label", value);
+    });
+    const titleEl = document.querySelector("[data-i18n-title]");
+    if (titleEl) {
+      document.title = titleEl.getAttribute("data-i18n-title-" + lang)
+        || titleEl.getAttribute("data-i18n-title-en")
+        || "Nezam";
     }
-  });
-  document.title = document.querySelector("[data-i18n-title]")?.getAttribute(`data-i18n-title-${lang}`)
-    || document.querySelector("[data-i18n-title]")?.getAttribute("data-i18n-title-en")
-    || "Nezam Systems";
-}
+  }
 
-function updateLangToggle(lang) {
-  document.querySelectorAll(".lang-toggle").forEach(btn => {
-    btn.textContent = lang === "en" ? "عربي" : "EN";
-    btn.setAttribute("aria-label", lang === "en" ? "Switch to Arabic" : "Switch to English");
-  });
-}
+  function updateLangToggle(lang) {
+    document.querySelectorAll(".lang-toggle").forEach((btn) => {
+      btn.textContent = lang === "en" ? "عربي" : "EN";
+      btn.setAttribute("aria-label", lang === "en" ? "العربية" : "English");
+    });
+  }
 
-function toggleLang() {
-  const current = getLang();
-  setLang(current === "en" ? "ar" : "en");
-}
+  function setLang(lang) {
+    localStorage.setItem("nezam-lang", lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    applyTranslations(lang);
+    updateLangToggle(lang);
+    if (typeof window.renderProducts === "function") window.renderProducts();
+    if (window.NezamMotion && typeof window.NezamMotion.refresh === "function") {
+      window.NezamMotion.refresh({ replayIntro: true });
+    }
+    if (window.NezamUI && typeof window.NezamUI.syncChrome === "function") {
+      window.NezamUI.syncChrome();
+    }
+  }
 
-document.addEventListener("DOMContentLoaded", () => {
-  setLang(getLang());
-});
+  function toggleLang() {
+    setLang(getLang() === "en" ? "ar" : "en");
+  }
+
+  window.NezamI18n = { getLang, t };
+})();
