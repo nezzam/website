@@ -292,6 +292,7 @@
       const viewport = document.querySelector(".work__viewport");
       if (!pin || !track || !viewport) return;
       const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const runway = () => Math.min(distance(), Math.round(window.innerHeight * 0.72));
       const tween = gsap.to(track, {
         x: () => (rtl() ? 1 : -1) * distance(),
         ease: "none",
@@ -300,7 +301,7 @@
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
-          end: () => "+=" + distance(),
+          end: () => "+=" + runway(),
           anticipatePin: 1
         }
       });

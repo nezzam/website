@@ -171,7 +171,7 @@
 
     ar: {
       "nav.home": "الرئيسية",
-      "nav.about": "عن المكتب",
+      "nav.about": "من نحن",
       "nav.services": "الخدمات",
       "nav.products": "التطبيقات",
       "nav.portfolio": "العملاء",
@@ -183,7 +183,7 @@
       "nav.theme.light": "التبديل إلى الفاتح",
       "skip": "تجاوز إلى المحتوى",
 
-      "hero.kicker": "Odoo لشركتك",
+      "hero.kicker": "لشركتك على \u2066Odoo\u2069",
       "hero.title": "نظام. حلول Odoo متكاملة لشركتك.",
       "hero.lede": "تطبيقات جاهزة، تخصيص، تنفيذ ودعم. أكثر من 60 تطبيقًا على متجر Odoo.",
       "hero.cta.apps": "شاهد التطبيقات",
