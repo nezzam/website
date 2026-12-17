@@ -287,25 +287,48 @@
     });
 
     media.add("(min-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
-      const pin = document.querySelector(".work__pin");
-      const track = document.querySelector(".work__track");
-      const viewport = document.querySelector(".work__viewport");
-      if (!pin || !track || !viewport) return;
-      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      const tween = gsap.to(track, {
-        x: () => (rtl() ? 1 : -1) * distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: pin,
-          pin: true,
-          start: "top top",
-          end: () => "+=" + distance(),
-          scrub: true,
-          invalidateOnRefresh: true,
-          pinSpacing: true
+      const pin = document.querySelector(".story__pin");
+      if (!pin) return;
+      const cards = pin.querySelectorAll(".story__card");
+      const count = cards.length || 1;
+      pin.dataset.step = "0";
+      const trigger = window.ScrollTrigger.create({
+        trigger: pin,
+        start: "top top",
+        end: () => "+=" + window.innerHeight * (count - 1),
+        pin: true,
+        scrub: 0.45,
+        invalidateOnRefresh: true,
+        onUpdate(self) {
+          const index = Math.min(count - 1, Math.floor(self.progress * count * 0.999));
+          if (pin.dataset.step !== String(index)) pin.dataset.step = String(index);
         }
       });
-      return () => tween.kill();
+      return () => trigger.kill();
+    });
+
+    media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      const stage = document.querySelector("[data-tilt]");
+      if (!stage) return;
+      function move(event) {
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        const dir = rtl() ? -1 : 1;
+        stage.style.setProperty("--rx", (-y * 9).toFixed(2) + "deg");
+        stage.style.setProperty("--ry", (dir * x * 12).toFixed(2) + "deg");
+      }
+      function leave() {
+        stage.style.removeProperty("--rx");
+        stage.style.removeProperty("--ry");
+      }
+      stage.addEventListener("pointermove", move);
+      stage.addEventListener("pointerleave", leave);
+      return () => {
+        stage.removeEventListener("pointermove", move);
+        stage.removeEventListener("pointerleave", leave);
+        leave();
+      };
     });
 
     window.ScrollTrigger.refresh();

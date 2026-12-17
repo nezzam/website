@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://www.nezam.co/">
   <link rel="alternate" hreflang="ar" href="https://www.nezam.co/ar/">
   <link rel="alternate" hreflang="x-default" href="https://www.nezam.co/">
-  <meta name="theme-color" content="#1a2b49">
+  <meta name="theme-color" content="#070B12">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nezam">
   <meta property="og:locale" content="ar_EG">
@@ -30,9 +30,9 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="../vendor/lenis.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.nezam.co/#organization","name":"Nezam","alternateName":"نظام","url":"https://www.nezam.co/","logo":"https://www.nezam.co/assets/logo-full.png","foundingDate":"2022","email":"info@nezam.co","telephone":"+201550935225","numberOfEmployees":{"@type":"QuantitativeValue","value":2},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"founder":{"@type":"Person","name":"Ayman Gamal","jobTitle":"Founder & Odoo Developer"},"sameAs":["https://www.linkedin.com/company/nezam-systems-solutions/","https://youtube.com/@nezam-co","https://www.facebook.com/share/19yTz2NutZ/","https://github.com/nezzam","https://apps.odoo.com/apps/browse?repo_maintainer_id=814290"]},{"@type":"WebSite","@id":"https://www.nezam.co/#website","url":"https://www.nezam.co/","name":"Nezam","alternateName":"نظام","inLanguage":["en","ar"],"publisher":{"@id":"https://www.nezam.co/#organization"}},{"@type":"WebPage","@id":"https://www.nezam.co/ar/#webpage","url":"https://www.nezam.co/ar/","name":"نظام Nezam | تطوير Odoo وتطبيقات مخصصة — القاهرة","description":"نظام يقدّم حلول Odoo متكاملة لشركتك: تطبيقات جاهزة، تخصيص، تنفيذ ودعم. أكثر من 60 تطبيقًا على متجر Odoo.","isPartOf":{"@id":"https://www.nezam.co/#website"},"about":{"@id":"https://www.nezam.co/#organization"},"inLanguage":"ar"}]}</script>
@@ -83,214 +83,207 @@
   </div>
 
   <main id="main">
-    <section class="hero">
-      <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
-      <div class="hero__veil" aria-hidden="true"></div>
-      <div class="wrap hero__content">
-        <p class="kicker" data-i18n="hero.kicker">لشركتك على ⁦Odoo⁩</p>
-        <h1 class="hero__title" data-split data-i18n="hero.title">نظام. حلول Odoo متكاملة لشركتك.</h1>
-        <p class="lede" data-i18n="hero.lede">تطبيقات جاهزة، تخصيص، تنفيذ ودعم. أكثر من 60 تطبيقًا على متجر Odoo.</p>
-        <div class="actions">
-          <a class="btn btn--solid magnetic" href="products.html" data-i18n="hero.cta.apps">شاهد التطبيقات</a>
-          <a class="btn magnetic" href="contact.html" data-i18n="hero.cta.contact">كلّمنا</a>
+    <section class="hero hero--logo">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="kicker" data-i18n="hero.kicker">نظام واحد</p>
+          <h1>
+            <span class="hero__brand" data-i18n="hero.brand">نظام</span>
+            <span class="hero__line" data-i18n="hero.line">كل قطعة في شركتك، بتتحرك كنظام واحد.</span>
+          </h1>
+          <p class="lede" data-i18n="hero.sub">حلول وتطبيقات ⁦Odoo⁩ متكاملة: من المطاعم والمصانع للسيرفرات والربط الإلكتروني.</p>
+          <div class="actions">
+            <a class="btn btn--solid magnetic" href="#apps" data-i18n="hero.cta.apps">شاهد التطبيقات</a>
+            <a class="btn magnetic" href="contact.html" data-i18n="hero.cta.contact">كلّمنا</a>
+          </div>
         </div>
-        <dl class="stats">
-          <div>
-            <dt data-i18n="stat.apps.value">+60</dt>
-            <dd data-i18n="stat.apps.label">تطبيقًا على متجر Odoo</dd>
-          </div>
-          <div>
-            <dt data-i18n="stat.clients.value">9</dt>
-            <dd data-i18n="stat.clients.label">شركات نعمل معها</dd>
-          </div>
-        </dl>
+        <div class="emblem-stage" data-tilt data-emblem data-live data-label="Nezam"></div>
       </div>
     </section>
 
-    <section class="section steps" id="how-we-work">
+    <section class="story" id="story">
+      <div class="story__pin" data-step="0">
+        <div class="story__stage" data-emblem data-live data-label="Nezam"></div>
+        <div class="story__cards">
+          <article class="story__card" data-step="0">
+            <div class="story__mini" data-emblem data-focus="gears" data-label="Nezam"></div>
+            <div>
+              <p class="kicker" data-i18n="story.1.kicker">التروس</p>
+              <h2 data-i18n="story.1.title">الأتمتة</h2>
+              <p data-i18n="story.1.text">تخصيص وتنفيذ، حتى يتحرك الشغل اليومي كنظام واحد.</p>
+              <p class="story__more"><a href="services.html#svc-1" data-i18n="svc.1.title">تخصيص أودو</a></p>
+            </div>
+          </article>
+          <article class="story__card" data-step="1">
+            <div class="story__mini" data-emblem data-focus="hat" data-label="Nezam"></div>
+            <div>
+              <p class="kicker" data-i18n="story.2.kicker">قبعة الشيف</p>
+              <h2 data-i18n="story.2.title">المطاعم ونقطة البيع</h2>
+              <p data-i18n="story.2.text">نقاط البيع للمطبخ والطاولات والمتاجر. وحدات حقيقية على متجر ⁦Odoo⁩.</p>
+              <ul class="story__apps">
+                <li><a href="https://apps.odoo.com/apps/modules/19.0/nz_pos_receipt_designer">POS Receipt Designer</a></li>
+                <li><a href="https://apps.odoo.com/apps/modules/19.0/nz_pos_restaurant_sync">POS Restaurant Real-Time Sync</a></li>
+                <li><a href="https://apps.odoo.com/apps/modules/19.0/nz_pos_offline_cache">POS Offline Cache</a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="story__card" data-step="2">
+            <div class="story__mini" data-emblem data-focus="server" data-label="Nezam"></div>
+            <div>
+              <p class="kicker" data-i18n="story.3.kicker">السيرفر</p>
+              <h2 data-i18n="story.3.title">النظام يفضل واقف</h2>
+              <p data-i18n="story.3.text">ترحيل إلى إصدار أحدث من ⁦Odoo⁩، ودعم بعد ما يبدأ الناس يستخدمونه.</p>
+              <p class="story__more"><a href="services.html#svc-4" data-i18n="svc.4.title">ترحيل أودو</a> · <a href="services.html#svc-3" data-i18n="svc.3.title">دعم أودو</a></p>
+            </div>
+          </article>
+          <article class="story__card" data-step="3">
+            <div class="story__mini" data-emblem data-focus="circuits" data-label="Nezam"></div>
+            <div>
+              <p class="kicker" data-i18n="story.4.kicker">الوصلات</p>
+              <h2 data-i18n="story.4.title">مربوط بباقي الأدوات</h2>
+              <p data-i18n="story.4.text">ربط واستشارات، حتى يتكلم ⁦Odoo⁩ مع الأنظمة اللي عندكم.</p>
+              <p class="story__more"><a href="services.html#svc-6" data-i18n="svc.6.title">ربط أودو</a> · <a href="services.html#svc-7" data-i18n="svc.7.title">استشارات أودو</a></p>
+            </div>
+          </article>
+          <article class="story__card" data-step="4">
+            <div class="story__mini" data-emblem data-focus="factory" data-label="Nezam"></div>
+            <div>
+              <p class="kicker" data-i18n="story.5.kicker">المصنع</p>
+              <h2 data-i18n="story.5.title">المخزون والإنتاج والنظام كامل</h2>
+              <p data-i18n="story.5.text">وحدات التصنيع والمخازن، وأكثر من 60 تطبيقًا على متجر ⁦Odoo⁩.</p>
+              <ul class="story__apps">
+                <li><a href="https://apps.odoo.com/apps/modules/19.0/nz_inventory_reports">Inventory Reports</a></li>
+                <li><a href="https://apps.odoo.com/apps/modules/19.0/nz_warehouse_kiosk">Warehouse Kiosk</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="apps">
       <div class="wrap">
         <div class="section__head">
-          <p class="kicker" data-i18n="work.kicker">كيف يسير المشروع</p>
-          <h2 data-split data-i18n="work.title">من أول اتصال حتى التشغيل.</h2>
-          <p class="lede" data-i18n="work.lede">تتعامل مع من يبني النظام.</p>
+          <p class="kicker" data-i18n="apps.kicker">التطبيقات</p>
+          <h2 data-i18n="apps.title">جاهزة على متجر Odoo.</h2>
+          <p class="lede" data-i18n="apps.lede">بعض الوحدات التي ننشرها. القائمة الكاملة في صفحة التطبيقات.</p>
         </div>
-        <div class="steps__grid">
-          <article class="step"><span class="step__num">01</span><h3 data-i18n="work.1.title">نفهم</h3><p data-i18n="work.1.text">نعرف كيف تعمل الشركة، وأين يجب أن يدخل Odoo.</p></article>
-          <article class="step"><span class="step__num">02</span><h3 data-i18n="work.2.title">نتفق</h3><p data-i18n="work.2.text">النطاق والسعر مكتوبان قبل أن يبدأ البناء.</p></article>
-          <article class="step"><span class="step__num">03</span><h3 data-i18n="work.3.title">نبني</h3><p data-i18n="work.3.text">ترى الشغل وهو يُصنع، لا في آخر يوم فقط.</p></article>
-          <article class="step"><span class="step__num">04</span><h3 data-i18n="work.4.title">نشغّل</h3><p data-i18n="work.4.text">نثبّت النظام، ندرّب من سيستخدمه، ونبقى متاحين.</p></article>
+        <div class="showcase__grid">
+          <a class="app-card" href="https://apps.odoo.com/apps/modules/19.0/nz_pos_receipt_designer">
+            <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106675" alt="POS Receipt Designer" width="880" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/logo-icon-transparent.png'">
+            <div><span>USD 93.30</span><strong>POS Receipt Designer</strong></div>
+          </a>
+          <a class="app-card" href="https://apps.odoo.com/apps/modules/19.0/nz_pos_restaurant_sync">
+            <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106701" alt="POS Restaurant Real-Time Sync" width="880" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/logo-icon-transparent.png'">
+            <div><span>USD 14.00</span><strong>POS Restaurant Real-Time Sync</strong></div>
+          </a>
+          <a class="app-card" href="https://apps.odoo.com/apps/modules/19.0/nz_pos_offline_cache">
+            <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106704" alt="POS Offline Cache" width="880" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/logo-icon-transparent.png'">
+            <div><span>USD 51.31</span><strong>POS Offline Cache</strong></div>
+          </a>
+          <a class="app-card" href="https://apps.odoo.com/apps/modules/19.0/nz_inventory_reports">
+            <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106672" alt="Inventory Reports" width="880" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/logo-icon-transparent.png'">
+            <div><span>USD 46.65</span><strong>Inventory Reports</strong></div>
+          </a>
+          <a class="app-card" href="https://apps.odoo.com/apps/modules/19.0/nz_warehouse_kiosk">
+            <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106665" alt="Warehouse Kiosk" width="880" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/logo-icon-transparent.png'">
+            <div><span>USD 46.65</span><strong>Warehouse Kiosk</strong></div>
+          </a>
+          <a class="app-card" href="https://apps.odoo.com/apps/modules/19.0/nz_dynamic_report">
+            <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106722" alt="Dynamic Report Templates &amp; PDF Layouts" width="880" height="440" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/logo-icon-transparent.png'">
+            <div><span>USD 93.30</span><strong>Dynamic Report Templates &amp; PDF Layouts</strong></div>
+          </a>
         </div>
+        <p class="showcase__all"><a class="btn btn--solid" href="products.html" data-i18n="apps.all">كل التطبيقات، أكثر من 60</a></p>
       </div>
     </section>
 
-    <section class="apps-pin" id="apps">
-      <div class="work__pin">
-        <div class="wrap work__layout">
-          <div class="work__intro">
-            <p class="kicker" data-i18n="apps.kicker">التطبيقات</p>
-            <h2 data-split data-i18n="apps.title">جاهزة على متجر Odoo.</h2>
-            <p class="lede" data-i18n="apps.lede">بعض الوحدات التي ننشرها. القائمة الكاملة في صفحة التطبيقات.</p>
-            <p style="margin-top:1.25rem"><a class="btn btn--solid magnetic" href="products.html" data-i18n="apps.all">كل التطبيقات، أكثر من 60</a></p>
-          </div>
-          <div class="work__viewport">
-            <div class="work__track">
-            <a class="app-slide tilt" href="https://apps.odoo.com/apps/modules/19.0/nz_pos_receipt_designer" target="_blank" rel="noopener noreferrer">
-              <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106675" alt="POS Receipt Designer" width="880" height="440" loading="lazy" decoding="async">
-              <div><span>USD 93.30</span><strong>POS Receipt Designer</strong></div>
-            </a>
-            <a class="app-slide tilt" href="https://apps.odoo.com/apps/modules/19.0/nz_chatter_position" target="_blank" rel="noopener noreferrer">
-              <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106681" alt="Flexible Chatter Position &amp; Resize" width="880" height="440" loading="lazy" decoding="async">
-              <div><span>USD 32.64</span><strong>Flexible Chatter Position &amp; Resize</strong></div>
-            </a>
-            <a class="app-slide tilt" href="https://apps.odoo.com/apps/modules/19.0/nz_pos_offline_cache" target="_blank" rel="noopener noreferrer">
-              <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106704" alt="POS Offline Cache" width="880" height="440" loading="lazy" decoding="async">
-              <div><span>USD 51.31</span><strong>POS Offline Cache</strong></div>
-            </a>
-            <a class="app-slide tilt" href="https://apps.odoo.com/apps/modules/19.0/nz_dynamic_report" target="_blank" rel="noopener noreferrer">
-              <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106722" alt="Dynamic Report Templates &amp; PDF Layouts" width="880" height="440" loading="lazy" decoding="async">
-              <div><span>USD 93.30</span><strong>Dynamic Report Templates &amp; PDF Layouts</strong></div>
-            </a>
-            <a class="app-slide tilt" href="https://apps.odoo.com/apps/modules/19.0/nz_inventory_reports" target="_blank" rel="noopener noreferrer">
-              <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106672" alt="Inventory Reports" width="880" height="440" loading="lazy" decoding="async">
-              <div><span>USD 46.65</span><strong>Inventory Reports</strong></div>
-            </a>
-            <a class="app-slide tilt" href="https://apps.odoo.com/apps/modules/19.0/nz_geo_base" target="_blank" rel="noopener noreferrer">
-              <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106684" alt="Geo Base - Geo Polygon Map Widget" width="880" height="440" loading="lazy" decoding="async">
-              <div><span>USD 93.30</span><strong>Geo Base - Geo Polygon Map Widget</strong></div>
-            </a>
-            <a class="app-slide tilt" href="https://apps.odoo.com/apps/modules/19.0/nz_sale_order_payment_status" target="_blank" rel="noopener noreferrer">
-              <img src="https://apps.odoocdn.com/apps/module_image?image_id=29837137" alt="Sale order Payment Status" width="880" height="440" loading="lazy" decoding="async">
-              <div><span>Free</span><strong>Sale order Payment Status</strong></div>
-            </a>
-            <a class="app-slide tilt" href="https://apps.odoo.com/apps/modules/19.0/nz_warehouse_kiosk" target="_blank" rel="noopener noreferrer">
-              <img src="https://apps.odoocdn.com/apps/module_image?image_id=35106665" alt="Warehouse Kiosk" width="880" height="440" loading="lazy" decoding="async">
-              <div><span>USD 46.65</span><strong>Warehouse Kiosk</strong></div>
-            </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section services-home" id="services">
       <div class="wrap">
         <div class="section__head">
           <p class="kicker" data-i18n="home.services.kicker">الخدمات</p>
-          <h2 data-split data-i18n="home.services.title">كل ما تحتاجه شركتك من Odoo.</h2>
+          <h2 data-i18n="home.services.title">كل ما تحتاجه شركتك من Odoo.</h2>
           <p class="lede" data-i18n="home.services.lede">نفس الخدمات المذكورة في صفحاتنا على متجر Odoo.</p>
         </div>
-        <div class="svc-index">
-          <a href="services.html#svc-1"><span class="svc-index__num">01</span><span class="svc-index__name" data-i18n="svc.1.title">تخصيص أودو</span></a>
-          <a href="services.html#svc-2"><span class="svc-index__num">02</span><span class="svc-index__name" data-i18n="svc.2.title">تنفيذ أودو</span></a>
-          <a href="services.html#svc-3"><span class="svc-index__num">03</span><span class="svc-index__name" data-i18n="svc.3.title">دعم أودو</span></a>
-          <a href="services.html#svc-4"><span class="svc-index__num">04</span><span class="svc-index__name" data-i18n="svc.4.title">ترحيل أودو</span></a>
-          <a href="services.html#svc-5"><span class="svc-index__num">05</span><span class="svc-index__name" data-i18n="svc.5.title">تدريب أودو</span></a>
-          <a href="services.html#svc-6"><span class="svc-index__num">06</span><span class="svc-index__name" data-i18n="svc.6.title">ربط أودو</span></a>
-          <a href="services.html#svc-7"><span class="svc-index__num">07</span><span class="svc-index__name" data-i18n="svc.7.title">استشارات أودو</span></a>
-          <a href="services.html#svc-8"><span class="svc-index__num">08</span><span class="svc-index__name" data-i18n="svc.8.title">تراخيص أودو</span></a>
-          <a href="services.html#svc-9"><span class="svc-index__num">09</span><span class="svc-index__name" data-i18n="svc.9.title">استئجار مطور أودو</span></a>
+        <div class="svc-board">
+          <a class="svc-card" href="services.html#svc-1"><span class="svc-card__num">01</span><span class="svc-card__name" data-i18n="svc.1.title">تخصيص أودو</span><span class="svc-card__text" data-i18n="svc.1.text">وحدات وتعديلات حتى يعمل أودو بالطريقة التي تعمل بها الشركة.</span></a>
+          <a class="svc-card" href="services.html#svc-2"><span class="svc-card__num">02</span><span class="svc-card__name" data-i18n="svc.2.title">تنفيذ أودو</span><span class="svc-card__text" data-i18n="svc.2.text">تثبيت أودو وضبطه، والبقاء حتى يبدأ الناس باستخدامه.</span></a>
+          <a class="svc-card" href="services.html#svc-3"><span class="svc-card__num">03</span><span class="svc-card__name" data-i18n="svc.3.title">دعم أودو</span><span class="svc-card__text" data-i18n="svc.3.text">إصلاح الأعطال والتعديلات الصغيرة بعد تشغيل النظام.</span></a>
+          <a class="svc-card" href="services.html#svc-4"><span class="svc-card__num">04</span><span class="svc-card__name" data-i18n="svc.4.title">ترحيل أودو</span><span class="svc-card__text" data-i18n="svc.4.text">نقل قاعدة بيانات أودو إلى إصدار أحدث، أو إدخال بيانات موجودة إلى أودو.</span></a>
+          <a class="svc-card" href="services.html#svc-5"><span class="svc-card__num">05</span><span class="svc-card__name" data-i18n="svc.5.title">تدريب أودو</span><span class="svc-card__text" data-i18n="svc.5.text">شرح عملي لمن سيستخدمون ما بنيناه.</span></a>
+          <a class="svc-card" href="services.html#svc-6"><span class="svc-card__num">06</span><span class="svc-card__name" data-i18n="svc.6.title">ربط أودو</span><span class="svc-card__text" data-i18n="svc.6.text">وصل أودو بنظام آخر تعمل به الشركة.</span></a>
+          <a class="svc-card" href="services.html#svc-7"><span class="svc-card__num">07</span><span class="svc-card__name" data-i18n="svc.7.title">استشارات أودو</span><span class="svc-card__text" data-i18n="svc.7.text">ننظر في المشكلة ونقول بصراحة ما يستحق أن يُبنى.</span></a>
+          <a class="svc-card" href="services.html#svc-8"><span class="svc-card__num">08</span><span class="svc-card__name" data-i18n="svc.8.title">تراخيص أودو</span><span class="svc-card__text" data-i18n="svc.8.text">المساعدة في تحديد إصدار أودو وعدد المستخدمين.</span></a>
+          <a class="svc-card" href="services.html#svc-9"><span class="svc-card__num">09</span><span class="svc-card__name" data-i18n="svc.9.title">استئجار مطور أودو</span><span class="svc-card__text" data-i18n="svc.9.text">يمكن استئجار المكتب لكتابة وحدة، أو للعمل داخل قاعدة البيانات.</span></a>
         </div>
-        <p style="margin-top:1.5rem"><a href="services.html" data-i18n="home.services.link">كل الخدمات</a></p>
       </div>
     </section>
 
-    <div class="marquee">
+    <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-      <div class="marquee__set">
-        <img src="../assets/partners/almodlal.png" alt="Al Modlal logo" height="46" loading="lazy">
-        <img src="../assets/partners/cheeks.jpeg" alt="Cheeks logo" height="46" loading="lazy">
-        <img src="../assets/partners/alpha_gym.png" alt="Alpha Gym logo" height="46" loading="lazy">
-        <img src="../assets/partners/abdala_store.png" alt="Abdala Store logo" height="46" loading="lazy">
-        <img src="../assets/partners/alsdra.png" alt="Alsidra logo" height="46" loading="lazy">
-        <img src="../assets/partners/laportes.png" alt="Laportes Doors logo" height="46" loading="lazy">
-        <img src="../assets/partners/wbm.jpeg" alt="WBM Doors logo" height="46" loading="lazy">
-        <img src="../assets/partners/crystal_line.png" alt="Crystal Line logo" height="46" loading="lazy">
-        <span class="client__word">Sedal</span>
-      </div>
-      <div class="marquee__set" aria-hidden="true">
-        <img src="../assets/partners/almodlal.png" alt="Al Modlal logo" height="46" loading="lazy">
-        <img src="../assets/partners/cheeks.jpeg" alt="Cheeks logo" height="46" loading="lazy">
-        <img src="../assets/partners/alpha_gym.png" alt="Alpha Gym logo" height="46" loading="lazy">
-        <img src="../assets/partners/abdala_store.png" alt="Abdala Store logo" height="46" loading="lazy">
-        <img src="../assets/partners/alsdra.png" alt="Alsidra logo" height="46" loading="lazy">
-        <img src="../assets/partners/laportes.png" alt="Laportes Doors logo" height="46" loading="lazy">
-        <img src="../assets/partners/wbm.jpeg" alt="WBM Doors logo" height="46" loading="lazy">
-        <img src="../assets/partners/crystal_line.png" alt="Crystal Line logo" height="46" loading="lazy">
-        <span class="client__word">Sedal</span>
-      </div>
+        <div class="marquee__set">
+          <img src="../assets/partners/almodlal.png" alt="" height="46">
+          <img src="../assets/partners/cheeks.jpeg" alt="" height="46">
+          <img src="../assets/partners/alpha_gym.png" alt="" height="46">
+          <img src="../assets/partners/abdala_store.png" alt="" height="46">
+          <img src="../assets/partners/alsdra.png" alt="" height="46">
+          <img src="../assets/partners/laportes.png" alt="" height="46">
+          <img src="../assets/partners/wbm.jpeg" alt="" height="46">
+          <img src="../assets/partners/crystal_line.png" alt="" height="46">
+          <span class="client__word">Sedal</span>
+        </div>
+        <div class="marquee__set">
+          <img src="../assets/partners/almodlal.png" alt="" height="46">
+          <img src="../assets/partners/cheeks.jpeg" alt="" height="46">
+          <img src="../assets/partners/alpha_gym.png" alt="" height="46">
+          <img src="../assets/partners/abdala_store.png" alt="" height="46">
+          <img src="../assets/partners/alsdra.png" alt="" height="46">
+          <img src="../assets/partners/laportes.png" alt="" height="46">
+          <img src="../assets/partners/wbm.jpeg" alt="" height="46">
+          <img src="../assets/partners/crystal_line.png" alt="" height="46">
+          <span class="client__word">Sedal</span>
+        </div>
       </div>
     </div>
 
-    <section class="section" style="padding-top:0">
+    <section class="section clients-home" id="clients">
       <div class="wrap">
         <div class="section__head">
           <p class="kicker" data-i18n="clients.kicker">العملاء</p>
-          <h2 data-split data-i18n="clients.title">شركات نعمل معها.</h2>
+          <h2 data-i18n="clients.title">شركات نعمل معها.</h2>
           <p class="lede" data-i18n="clients.lede">تسع شركات في مصر والعراق والسعودية.</p>
         </div>
         <div class="clients">
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><img src="../assets/partners/almodlal.png" alt="Al Modlal logo"></div>
-            <div><h3 data-i18n="client.1">المدلل</h3><p data-i18n="place.eg">مصر</p></div>
-          </article>
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><img src="../assets/partners/cheeks.jpeg" alt="Cheeks logo"></div>
-            <div><h3 data-i18n="client.2">Cheeks</h3><p data-i18n="place.eg">مصر</p></div>
-          </article>
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><img src="../assets/partners/alpha_gym.png" alt="Alpha Gym logo"></div>
-            <div><h3 data-i18n="client.3">Alpha Gym</h3><p data-i18n="place.eg">مصر</p></div>
-          </article>
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><img src="../assets/partners/abdala_store.png" alt="Abdala Store logo"></div>
-            <div><h3 data-i18n="client.4">Abdala Store</h3><p data-i18n="place.eg">مصر</p></div>
-          </article>
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><img src="../assets/partners/alsdra.png" alt="Alsidra logo"></div>
-            <div><h3 data-i18n="client.5">Alsidra</h3><p data-i18n="place.iq">العراق</p></div>
-          </article>
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><span class="client__word">Sedal</span></div>
-            <div><h3 data-i18n="client.6">Sedal</h3><p data-i18n="place.sa">السعودية</p></div>
-          </article>
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><img src="../assets/partners/laportes.png" alt="Laportes Doors logo"></div>
-            <div><h3 data-i18n="client.7">Laportes Doors</h3><p data-i18n="place.sa">السعودية</p></div>
-          </article>
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><img src="../assets/partners/wbm.jpeg" alt="WBM Doors logo"></div>
-            <div><h3 data-i18n="client.8">WBM Doors</h3><p data-i18n="place.sa">السعودية</p></div>
-          </article>
-          <article class="client tilt reveal-in">
-            <span class="tilt__glare" aria-hidden="true"></span>
-            <div class="client__logo"><img src="../assets/partners/crystal_line.png" alt="Crystal Line logo"></div>
-            <div><h3 data-i18n="client.9">Crystal Line</h3><p data-i18n="place.sa">السعودية</p></div>
-          </article>
+          <article class="client"><div class="client__logo"><img src="../assets/partners/almodlal.png" alt="Al Modlal logo"></div><div><h3 data-i18n="client.1">المدلل</h3><p data-i18n="place.eg">مصر</p></div></article>
+          <article class="client"><div class="client__logo"><img src="../assets/partners/cheeks.jpeg" alt="Cheeks logo"></div><div><h3 data-i18n="client.2">Cheeks</h3><p data-i18n="place.eg">مصر</p></div></article>
+          <article class="client"><div class="client__logo"><img src="../assets/partners/alpha_gym.png" alt="Alpha Gym logo"></div><div><h3 data-i18n="client.3">Alpha Gym</h3><p data-i18n="place.eg">مصر</p></div></article>
+          <article class="client"><div class="client__logo"><img src="../assets/partners/abdala_store.png" alt="Abdala Store logo"></div><div><h3 data-i18n="client.4">Abdala Store</h3><p data-i18n="place.eg">مصر</p></div></article>
+          <article class="client"><div class="client__logo"><img src="../assets/partners/alsdra.png" alt="Alsidra logo"></div><div><h3 data-i18n="client.5">Alsidra</h3><p data-i18n="place.iq">العراق</p></div></article>
+          <article class="client"><div class="client__logo"><span class="client__word">Sedal</span></div><div><h3 data-i18n="client.6">Sedal</h3><p data-i18n="place.sa">السعودية</p></div></article>
+          <article class="client"><div class="client__logo"><img src="../assets/partners/laportes.png" alt="Laportes Doors logo"></div><div><h3 data-i18n="client.7">Laportes Doors</h3><p data-i18n="place.sa">السعودية</p></div></article>
+          <article class="client"><div class="client__logo"><img src="../assets/partners/wbm.jpeg" alt="WBM Doors logo"></div><div><h3 data-i18n="client.8">WBM Doors</h3><p data-i18n="place.sa">السعودية</p></div></article>
+          <article class="client"><div class="client__logo"><img src="../assets/partners/crystal_line.png" alt="Crystal Line logo"></div><div><h3 data-i18n="client.9">Crystal Line</h3><p data-i18n="place.sa">السعودية</p></div></article>
         </div>
       </div>
     </section>
 
     <section class="closer">
       <div class="wrap">
-        <h2 data-split data-i18n="closer.title">قل لنا ماذا تحتاج شركتك من Odoo.</h2>
+        <h2 data-i18n="closer.title">قل لنا ماذا تحتاج شركتك من Odoo.</h2>
         <p class="lede" data-i18n="closer.lede">اتصل، أو واتساب، أو بريد. نحن في القاهرة.</p>
-        <a class="btn btn--solid magnetic" href="contact.html" data-i18n="closer.cta">تواصل مع نظام</a>
+        <div class="closer__links">
+          <a class="btn btn--solid" href="https://wa.me/201550935225">WhatsApp +20 155 093 5225</a>
+          <a class="btn" href="mailto:info@nezam.co">info@nezam.co</a>
+        </div>
       </div>
     </section>
   </main>
 
+
   <footer class="footer">
     <div class="wrap footer__grid">
       <div>
-        <a class="brand brand--lockup" href="index.html">
+        <a class="brand brand--lockup brand--badge" href="index.html">
           <img src="../assets/logo-full.png" alt="Nezam logo" width="150" height="190">
         </a>
         <p class="footer__blurb" data-i18n="footer.blurb">حلول Odoo لشركتك. تطبيقات جاهزة، تخصيص، تنفيذ، ودعم.</p>
@@ -325,7 +318,7 @@
     </div>
   </footer>
 
-  <script src="../js/hero-scene.js" defer></script>
+  <script src="../js/emblem.js" defer></script>
   <script src="../vendor/gsap.min.js" defer></script>
   <script src="../vendor/ScrollTrigger.min.js" defer></script>
   <script src="../vendor/lenis.min.js" defer></script>

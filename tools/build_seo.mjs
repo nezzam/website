@@ -3,7 +3,7 @@ import path from "path";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const HOST = "https://www.nezam.co";
-const FONT = "https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap";
+const FONT = "https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
 const STORE = "https://apps.odoo.com/apps/browse?repo_maintainer_id=814290";
 const SAME_AS = [
   "https://www.linkedin.com/company/nezam-systems-solutions/",
@@ -340,7 +340,7 @@ function buildHead(page, lang, products) {
   <link rel="alternate" hreflang="en" href="${page.enPath}">
   <link rel="alternate" hreflang="ar" href="${page.arPath}">
   <link rel="alternate" hreflang="x-default" href="${page.enPath}">
-  <meta name="theme-color" content="#1a2b49">
+  <meta name="theme-color" content="#070B12">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nezam">
   <meta property="og:locale" content="${locale}">
