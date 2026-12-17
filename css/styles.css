@@ -1216,12 +1216,6 @@ html[lang="ar"] .hero .kicker { font-weight: 600; }
   align-items: center;
   overflow: hidden;
   min-width: 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem);
-  mask-image: linear-gradient(to right, transparent, #000 1.5rem);
-}
-html[dir="rtl"] .apps-pin .work__viewport {
-  -webkit-mask-image: linear-gradient(to left, transparent, #000 1.5rem);
-  mask-image: linear-gradient(to left, transparent, #000 1.5rem);
 }
 .apps-pin .work__track {
   align-items: center;
