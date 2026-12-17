@@ -25,14 +25,14 @@
   <meta name="twitter:title" content="عن نظام Nezam | مكتب تطوير Odoo في القاهرة">
   <meta name="twitter:description" content="عن نظام Nezam: مكتب Odoo من شخصين في القاهرة، تأسس سنة 2022، مؤسسه أيمن جمال. لسنا شركاء لـ Odoo. وحدات مخصصة وتطبيقات على متجر تطبيقات Odoo.">
   <meta name="twitter:image" content="https://www.nezam.co/assets/og.png">
-  <link rel="icon" type="image/png" href="../assets/logo-icon-transparent.png">
+  <link rel="icon" type="image/png" href="../assets/logo-icon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="../vendor/lenis.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.nezam.co/#organization","name":"Nezam","alternateName":"نظام","url":"https://www.nezam.co/","logo":"https://www.nezam.co/assets/logo-full.png","foundingDate":"2022","email":"info@nezam.co","telephone":"+201550935225","numberOfEmployees":{"@type":"QuantitativeValue","value":2},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"founder":{"@type":"Person","name":"Ayman Gamal","jobTitle":"Founder & Odoo Developer"},"sameAs":["https://www.linkedin.com/company/nezam-systems-solutions/","https://youtube.com/@nezam-co","https://www.facebook.com/share/19yTz2NutZ/","https://github.com/nezzam","https://apps.odoo.com/apps/browse?repo_maintainer_id=814290"]},{"@type":"WebSite","@id":"https://www.nezam.co/#website","url":"https://www.nezam.co/","name":"Nezam","alternateName":"نظام","inLanguage":["en","ar"],"publisher":{"@id":"https://www.nezam.co/#organization"}},{"@type":"WebPage","@id":"https://www.nezam.co/ar/about.html#webpage","url":"https://www.nezam.co/ar/about.html","name":"عن نظام Nezam | مكتب تطوير Odoo في القاهرة","description":"عن نظام Nezam: مكتب Odoo من شخصين في القاهرة، تأسس سنة 2022، مؤسسه أيمن جمال. لسنا شركاء لـ Odoo. وحدات مخصصة وتطبيقات على متجر تطبيقات Odoo.","isPartOf":{"@id":"https://www.nezam.co/#website"},"about":{"@id":"https://www.nezam.co/#organization"},"inLanguage":"ar"},{"@type":"BreadcrumbList","@id":"https://www.nezam.co/ar/about.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://www.nezam.co/ar/"},{"@type":"ListItem","position":2,"name":"عن نظام Nezam | مكتب تطوير Odoo في القاهرة","item":"https://www.nezam.co/ar/about.html"}]}]}</script>
@@ -53,7 +53,7 @@
   <header class="nav">
     <div class="nav__inner">
       <a class="brand" href="index.html">
-        <img src="../assets/logo-icon-transparent.png" alt="" width="32" height="36">
+        <img class="brand__mark" src="../assets/logo-icon-transparent.png" alt="Nezam logo" width="58" height="64">
         <span data-i18n="nav.brand">نظام</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
@@ -88,20 +88,19 @@
       <div class="wrap">
         <nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li><li aria-current="page" data-i18n="nav.about">عن المكتب</li></ol></nav>
         <p class="kicker" data-i18n="about.kicker">عن المكتب</p>
-        <h1 data-split data-i18n="about.title">نظام Nezam، مكتب Odoo في القاهرة.</h1>
+        <h1 data-split data-i18n="about.title">نظام يبني Odoo لشركتك.</h1>
       </div>
     </section>
     <section class="section">
       <div class="wrap about-layout">
         <div class="prose">
-          <p data-i18n="about.p1">Nezam وبالعربية «نظام»، وهي الكلمة التي تصف الشغل: جعل أودو يناسب شركة حقيقية.</p>
-          <p data-i18n="about.p2">افتُتح المكتب في القاهرة سنة 2022. الفريق اليوم شخصان: أيمن جمال، المؤسس ومطور أودو، وزميل واحد. ننوي أن نكبر، ولم نتجاوز هذا العدد بعد.</p>
-          <p data-i18n="about.p3">لسنا شركاء لـ Odoo. نكتب وحدات خاصة للعملاء، وننشر تطبيقاتنا على متجر تطبيقات أودو.</p>
+          <p data-i18n="about.p1">نظام هو الاسم العربي للمكتب، والكلمة تعني system. الشغل هو جعل Odoo يعمل بالطريقة التي تعمل بها شركتك.</p>
+          <p data-i18n="about.p2">أسس أيمن جمال نظام في القاهرة سنة 2022. اليوم الفريق أيمن وزميل واحد. ننوي أن نكبر، ولم نتجاوز شخصين بعد.</p>
+          <p data-i18n="about.p3">لسنا شركاء لـ Odoo. نبيع تطبيقاتنا على متجر Odoo، ونبني وحدات خاصة للعملاء.</p>
           <p><a href="index.html#how-we-work" data-i18n="about.link">كيف يسير العمل</a></p>
           <img class="mark" src="../assets/logo-full.png" alt="Nezam logo" width="228" height="288">
         </div>
         <dl class="facts">
-          <div><dt data-i18n="about.fact.founded">التأسيس</dt><dd data-i18n="about.fact.founded.v">2022</dd></div>
           <div><dt data-i18n="about.fact.place">المكان</dt><dd data-i18n="about.fact.place.v">القاهرة، مصر</dd></div>
           <div><dt data-i18n="about.fact.people">الفريق</dt><dd data-i18n="about.fact.people.v">2</dd></div>
           <div><dt data-i18n="about.fact.founder">المؤسس</dt><dd data-i18n="about.fact.founder.v">أيمن جمال</dd></div>
@@ -116,11 +115,10 @@
   <footer class="footer">
     <div class="wrap footer__grid">
       <div>
-        <a class="brand" href="index.html">
-          <img src="../assets/logo-icon-transparent.png" alt="" width="32" height="36">
-          <span data-i18n="nav.brand">نظام</span>
+        <a class="brand brand--lockup" href="index.html">
+          <img src="../assets/logo-full.png" alt="Nezam logo" width="150" height="190">
         </a>
-        <p class="footer__blurb" data-i18n="footer.blurb">وحدات أودو تُكتب في القاهرة.</p>
+        <p class="footer__blurb" data-i18n="footer.blurb">حلول Odoo لشركتك. تطبيقات جاهزة، تخصيص، تنفيذ، ودعم.</p>
       </div>
       <div>
         <p class="kicker" data-i18n="footer.visit">الصفحات</p>

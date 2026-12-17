@@ -3,7 +3,7 @@ import path from "path";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const HOST = "https://www.nezam.co";
-const FONT = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap";
+const FONT = "https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap";
 const STORE = "https://apps.odoo.com/apps/browse?repo_maintainer_id=814290";
 const SAME_AS = [
   "https://www.linkedin.com/company/nezam-systems-solutions/",
@@ -23,11 +23,11 @@ const PAGES = [
     arToggle: "../index.html",
     en: {
       title: "Nezam | Odoo Development & Custom Odoo Apps — Cairo",
-      description: "Nezam is an Odoo development studio in Cairo, founded in 2022. Ayman Gamal and one colleague build custom Odoo modules and publish 60+ apps on the Odoo App Store."
+      description: "Nezam builds Odoo solutions for your company: ready-made apps, customization, implementation, and support. More than 60 apps on the Odoo App Store."
     },
     ar: {
       title: "نظام Nezam | تطوير Odoo وتطبيقات مخصصة — القاهرة",
-      description: "نظام Nezam مكتب تطوير Odoo في القاهرة، تأسس سنة 2022. أيمن جمال وزميل واحد يبنيان وحدات Odoo حسب الطلب، وينشران أكثر من 60 تطبيقًا على متجر تطبيقات Odoo."
+      description: "نظام يقدّم حلول Odoo متكاملة لشركتك: تطبيقات جاهزة، تخصيص، تنفيذ ودعم. أكثر من 60 تطبيقًا على متجر Odoo."
     }
   },
   {
@@ -141,7 +141,7 @@ function applyPack(html, pack) {
     const key = /data-i18n-placeholder="([^"]+)"/.exec(tag);
     if (!key || !Object.prototype.hasOwnProperty.call(pack, key[1])) return tag;
     const value = esc(pack[key[1]]);
-    if (/placeholder="/.test(tag)) return tag.replace(/placeholder="[^"]*"/, `placeholder="${value}"`);
+    if (/(^|\s)placeholder="/.test(tag)) return tag.replace(/(^|\s)placeholder="[^"]*"/, `$1placeholder="${value}"`);
     return tag.replace(/<input\b/, `<input placeholder="${value}"`);
   });
   html = html.replace(/<[^>]*\sdata-i18n-aria="([^"]+)"[^>]*>/g, (tag, key) => {
@@ -356,7 +356,7 @@ function buildHead(page, lang, products) {
   <meta name="twitter:title" content="${esc(meta.title)}">
   <meta name="twitter:description" content="${esc(meta.description)}">
   <meta name="twitter:image" content="${HOST}/assets/og.png">
-  <link rel="icon" type="image/png" href="${prefix}assets/logo-icon-transparent.png">
+  <link rel="icon" type="image/png" href="${prefix}assets/logo-icon.png">
   <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png">
   <link rel="manifest" href="${prefix}site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
