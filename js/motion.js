@@ -291,18 +291,18 @@
       const track = document.querySelector(".work__track");
       const viewport = document.querySelector(".work__viewport");
       if (!pin || !track || !viewport) return;
-      const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-      const runway = () => Math.min(distance(), 420);
+      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
       const tween = gsap.to(track, {
         x: () => (rtl() ? 1 : -1) * distance(),
         ease: "none",
         scrollTrigger: {
           trigger: pin,
           pin: true,
-          scrub: 0.6,
+          start: "top top",
+          end: () => "+=" + distance(),
+          scrub: true,
           invalidateOnRefresh: true,
-          end: () => "+=" + runway(),
-          anticipatePin: 1
+          pinSpacing: true
         }
       });
       return () => tween.kill();
