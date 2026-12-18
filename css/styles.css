@@ -2131,42 +2131,46 @@ html[dir="rtl"] .card__body {
 }
 
 .showcase { overflow: hidden; }
-.spot {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "prev view next" "dots dots dots";
-  align-items: center;
-  gap: 0.65rem 0.4rem;
-  margin-top: 1.25rem;
-}
-.spot__view {
-  grid-area: view;
-  position: relative;
-  overflow: hidden;
-  min-height: 220px;
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-}
-.spot__arrow--prev { grid-area: prev; }
-.spot__arrow--next { grid-area: next; }
-html[dir="rtl"] .spot__arrow span { display: inline-block; transform: scaleX(-1); }
+.spot { position: relative; margin-top: 0.5rem; padding: 20px 0 36px; }
+.spot__view { position: relative; overflow: hidden; min-height: 240px; }
+.spot__view { position: relative; overflow: hidden; min-height: 240px; }
 .spot__arrow {
+  position: absolute;
+  top: 42%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
+  margin: 0;
+  padding: 0;
   border-radius: 50%;
-  border: 1.5px solid #0D253F;
-  background: #fff;
-  color: #0D253F;
-  box-shadow: 0 4px 14px rgba(13, 37, 63, 0.12);
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   line-height: 1;
   cursor: pointer;
 }
-.spot__arrow:hover { border-color: #F07832; color: #F07832; }
+.spot__arrow--prev {
+  left: calc(28% - 22px);
+  background: #fff;
+  color: #0D253F;
+  border: 1px solid rgba(13, 37, 63, 0.1);
+  box-shadow: 0 6px 16px rgba(13, 37, 63, 0.16);
+}
+.spot__arrow--next {
+  right: calc(28% - 22px);
+  background: #0D253F;
+  color: #fff;
+  border: 0;
+  box-shadow: 0 6px 18px rgba(13, 37, 63, 0.24);
+}
+html[dir="rtl"] .spot__arrow--prev { left: auto; right: calc(28% - 22px); }
+html[dir="rtl"] .spot__arrow--next { right: auto; left: calc(28% - 22px); }
+html[dir="rtl"] .spot__arrow span { display: inline-block; transform: scaleX(-1); }
 .spot__card {
   position: absolute;
   left: 50%;
-  top: 0;
+  top: 8px;
+  width: 44%;
   display: grid;
   gap: 0.35rem;
   background: #fff;
@@ -2175,32 +2179,74 @@ html[dir="rtl"] .spot__arrow span { display: inline-block; transform: scaleX(-1)
   border-radius: 16px;
   overflow: hidden;
   padding-bottom: 0.85rem;
-  box-shadow: 0 10px 28px rgba(13, 37, 63, 0.12);
-  transform-origin: center top;
+  border: 1px solid rgba(13, 37, 63, 0.06);
+  box-shadow: 0 8px 22px rgba(13, 37, 63, 0.08);
+  transform-origin: center center;
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.spot__card.is-active {
+  z-index: 3;
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  box-shadow: 0 16px 36px rgba(13, 37, 63, 0.14);
+}
+.spot__card.is-prev {
+  z-index: 1;
+  opacity: 0.6;
+  transform: translateX(calc(-50% - 68%)) scale(0.88);
+}
+.spot__card.is-next {
+  z-index: 1;
+  opacity: 0.6;
+  transform: translateX(calc(-50% + 68%)) scale(0.88);
+}
+.spot__card.is-far {
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.88);
+  transition: none;
+}
+html[dir="rtl"] .spot__card.is-prev { transform: translateX(calc(-50% + 68%)) scale(0.88); }
+html[dir="rtl"] .spot__card.is-next { transform: translateX(calc(-50% - 68%)) scale(0.88); }
 .spot__card img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; background: #eef2f6; }
 .spot__card span,
 .spot__card strong { padding-inline: 0.9rem; }
 .spot__card span { color: #20837A; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; }
-.spot__card strong { font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.02em; }
+.spot__card strong { color: #0D253F; font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
 html[dir="rtl"] .spot__card { direction: rtl; text-align: start; }
-@media (max-width: 767px) {
-  .spot__card:not(.is-active) span,
-  .spot__card:not(.is-active) strong { opacity: 0; }
-  .spot__arrow { width: 36px; height: 36px; font-size: 1.35rem; }
-}
-.spot__dots { grid-area: dots; display: flex; justify-content: center; gap: 0.4rem; }
+.spot__dots { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin-top: 0.85rem; }
 .spot__dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: #CBD5E1;
+  border-radius: 999px;
+  background: #D5DCE4;
   cursor: pointer;
 }
-.spot__dot.is-on { background: #0D253F; transform: scale(1.25); }
+.spot__dot.is-on { width: 22px; height: 6px; background: #EB7A24; }
+@media (max-width: 767px) {
+  .showcase .spot {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 8px 0 4px;
+  }
+  .spot__card { width: 68%; }
+  .spot__card.is-prev { transform: translateX(calc(-50% - 62%)) scale(0.88); }
+  .spot__card.is-next { transform: translateX(calc(-50% + 62%)) scale(0.88); }
+  html[dir="rtl"] .spot__card.is-prev { transform: translateX(calc(-50% + 62%)) scale(0.88); }
+  html[dir="rtl"] .spot__card.is-next { transform: translateX(calc(-50% - 62%)) scale(0.88); }
+  .spot__card:not(.is-active) span,
+  .spot__card:not(.is-active) strong { opacity: 0; }
+  .spot__arrow { width: 38px; height: 38px; font-size: 1.35rem; top: 40%; }
+  .spot__arrow--prev { left: calc(16% - 19px); right: auto; }
+  .spot__arrow--next { right: calc(16% - 19px); left: auto; }
+  html[dir="rtl"] .spot__arrow--prev { left: auto; right: calc(16% - 19px); }
+  html[dir="rtl"] .spot__arrow--next { right: auto; left: calc(16% - 19px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .spot__card { transition: none !important; }
 }

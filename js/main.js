@@ -189,31 +189,24 @@
       }
 
       function layout() {
-        const viewW = view.clientWidth;
-        const narrow = viewW < 700;
-        const cardW = Math.round(viewW * (narrow ? 0.74 : 0.45));
-        const step = Math.round(cardW * (narrow ? 0.8 : 0.86));
         let tallest = 0;
         cards.forEach((card) => {
-          card.style.width = cardW + "px";
+          card.style.width = "";
+          card.style.transform = "";
+          card.style.opacity = "";
+          card.style.zIndex = "";
           const raw = Number(card.dataset.i) - index;
           let delta = raw;
           if (delta > n / 2) delta -= n;
           if (delta < -n / 2) delta += n;
-          const active = delta === 0;
-          const near = Math.abs(delta) === 1;
-          card.classList.toggle("is-active", active);
-          card.classList.toggle("is-near", near);
-          card.style.zIndex = active ? "3" : near ? "2" : "0";
-          card.style.pointerEvents = Math.abs(delta) > 1 ? "none" : "auto";
+          card.classList.toggle("is-active", delta === 0);
+          card.classList.toggle("is-prev", delta === -1);
+          card.classList.toggle("is-next", delta === 1);
+          card.classList.toggle("is-far", Math.abs(delta) > 1);
           card.style.transition = Math.abs(delta) > 1 || reduce ? "none" : "";
-          const scale = active ? 1 : 0.91;
-          const opacity = active ? 1 : near ? 0.6 : 0;
-          card.style.transform = "translateX(calc(-50% + " + (delta * step) + "px)) scale(" + scale + ")";
-          card.style.opacity = String(opacity);
           tallest = Math.max(tallest, card.offsetHeight);
         });
-        view.style.height = tallest + "px";
+        view.style.height = (tallest + 28) + "px";
         root.querySelectorAll(".spot__dot").forEach((dot, i) => {
           dot.classList.toggle("is-on", i === index);
           if (i === index) dot.setAttribute("aria-current", "true");
