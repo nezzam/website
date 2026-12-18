@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://www.nezam.co/">
   <link rel="alternate" hreflang="ar" href="https://www.nezam.co/ar/">
   <link rel="alternate" hreflang="x-default" href="https://www.nezam.co/">
-  <meta name="theme-color" content="#070B12">
+  <meta name="theme-color" content="#F8FAFC">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nezam">
   <meta property="og:locale" content="ar_EG">
@@ -36,15 +36,6 @@
   <link rel="stylesheet" href="../vendor/lenis.css">
   <link rel="stylesheet" href="../css/styles.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.nezam.co/#organization","name":"Nezam","alternateName":"نظام","url":"https://www.nezam.co/","logo":"https://www.nezam.co/assets/nezam-logo.svg","foundingDate":"2022","email":"info@nezam.co","telephone":"+201550935225","numberOfEmployees":{"@type":"QuantitativeValue","value":2},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"founder":{"@type":"Person","name":"Ayman Gamal","jobTitle":"Founder & Odoo Developer"},"sameAs":["https://www.linkedin.com/company/nezam-systems-solutions/","https://youtube.com/@nezam-co","https://www.facebook.com/share/19yTz2NutZ/","https://github.com/nezzam","https://apps.odoo.com/apps/browse?repo_maintainer_id=814290"]},{"@type":"WebSite","@id":"https://www.nezam.co/#website","url":"https://www.nezam.co/","name":"Nezam","alternateName":"نظام","inLanguage":["en","ar"],"publisher":{"@id":"https://www.nezam.co/#organization"}},{"@type":"WebPage","@id":"https://www.nezam.co/ar/#webpage","url":"https://www.nezam.co/ar/","name":"نظام Nezam | تطوير Odoo وتطبيقات مخصصة — القاهرة","description":"نظام يقدّم حلول Odoo متكاملة لشركتك: تطبيقات جاهزة، تخصيص، تنفيذ ودعم. أكثر من 60 تطبيقًا على متجر Odoo.","isPartOf":{"@id":"https://www.nezam.co/#website"},"about":{"@id":"https://www.nezam.co/#organization"},"inLanguage":"ar"}]}</script>
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("nezam-theme");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -66,7 +57,6 @@
       </nav>
       <div class="nav__tools">
         <a class="text-btn lang-toggle" href="../index.html" hreflang="en" lang="en">EN</a>
-        <button class="text-btn theme-toggle" type="button" aria-label="Switch to dark"></button>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-i18n-aria="nav.open" aria-label="فتح القائمة">
           <span></span><span></span>
         </button>
@@ -83,8 +73,7 @@
   </div>
 
   <main id="main">
-    <section class="hero hero--logo">
-      <div class="hero__grid">
+    <section class="hero hero--logo hero--split">
         <div class="hero__copy">
           <p class="kicker" data-i18n="hero.kicker">نظام واحد</p>
           <h1>
@@ -97,8 +86,9 @@
             <a class="btn magnetic" href="contact.html" data-i18n="hero.cta.contact">كلّمنا</a>
           </div>
         </div>
-        <div class="emblem-stage" data-tilt data-emblem data-live data-label="Nezam"></div>
-      </div>
+        <div class="hero__logo">
+          <div class="emblem-stage" data-tilt data-emblem data-live data-assemble data-label="Nezam"></div>
+        </div>
     </section>
 
     <section class="story" id="story">

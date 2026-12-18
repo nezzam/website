@@ -8,33 +8,6 @@
     return window.NezamI18n ? window.NezamI18n.t(key) : key;
   }
 
-  function syncThemeIcon() {
-    const theme = document.documentElement.getAttribute("data-theme") || "light";
-    const label = theme === "dark" ? t("nav.theme.light") : t("nav.theme.dark");
-    document.querySelectorAll(".theme-toggle").forEach((btn) => {
-      btn.setAttribute("aria-label", label);
-      btn.innerHTML = theme === "dark"
-        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
-        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>';
-    });
-  }
-
-  function setTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("nezam-theme", theme);
-    syncThemeIcon();
-  }
-
-  function initTheme() {
-    document.querySelectorAll(".theme-toggle").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "light";
-        setTheme(current === "dark" ? "light" : "dark");
-      });
-    });
-    syncThemeIcon();
-  }
-
   function initYear() {
     const year = String(new Date().getFullYear());
     document.querySelectorAll("[data-year]").forEach((el) => {
@@ -181,7 +154,6 @@
   }
 
   function syncChrome() {
-    syncThemeIcon();
     const panel = document.getElementById("nav-panel");
     const toggle = document.querySelector(".nav__toggle");
     if (toggle && panel) {
@@ -192,7 +164,6 @@
   window.NezamUI = { syncChrome };
 
   document.addEventListener("DOMContentLoaded", () => {
-    initTheme();
     initYear();
     initMenu();
     markCurrent();

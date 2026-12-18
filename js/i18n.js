@@ -130,14 +130,17 @@
       "products.kicker": "Apps",
       "products.title": "Nezam apps for Odoo.",
       "products.lede": "Every module we currently publish on the Odoo App Store. Prices are USD, as shown on the store on 16 December 2026.",
-      "products.search": "Search apps",
+      "products.search": "Search apps by name...",
+      "products.clear": "Clear search",
+      "products.prev": "Previous",
+      "products.next": "Next",
       "products.filter.all": "All",
       "products.filter.free": "Free",
       "products.filter.paid": "Paid",
       "products.free": "Free",
       "products.view": "Odoo Apps",
       "products.empty": "Nothing matches.",
-      "products.showing": "Showing {n}",
+      "products.showing": "Showing {from}–{to} of {total}",
       "products.store": "Open the store listing",
 
       "portfolio.kicker": "Clients",
@@ -313,14 +316,17 @@
       "products.kicker": "التطبيقات",
       "products.title": "تطبيقات نظام Nezam لـ Odoo.",
       "products.lede": "كل الوحدات التي ننشرها الآن على متجر Odoo. الأسعار بالدولار كما ظهرت على المتجر في 16 ديسمبر 2026.",
-      "products.search": "ابحث في التطبيقات",
+      "products.search": "ابحث باسم التطبيق...",
+      "products.clear": "مسح البحث",
+      "products.prev": "السابق",
+      "products.next": "التالي",
       "products.filter.all": "الكل",
       "products.filter.free": "مجاني",
       "products.filter.paid": "مدفوع",
       "products.free": "مجاني",
       "products.view": "متجر أودو",
       "products.empty": "لا توجد نتيجة.",
-      "products.showing": "المعروض {n}",
+      "products.showing": "عرض {from}–{to} من {total}",
       "products.store": "فتح القائمة على المتجر",
 
       "portfolio.kicker": "العملاء",
@@ -432,6 +438,21 @@
   function toggleLang() {
     setLang(getLang() === "en" ? "ar" : "en");
   }
+
+  function pathLang() {
+    return /\/ar(\/|$)/.test(location.pathname) ? "ar" : "en";
+  }
+
+  function lockLang() {
+    var lang = pathLang();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    applyTranslations(lang);
+    updateLangToggle(lang);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lockLang);
+  else lockLang();
 
   window.NezamI18n = { getLang, t };
 })();

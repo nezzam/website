@@ -345,9 +345,7 @@
         const progress = Math.min(1, Math.max(0, scroll / limit));
         bar.style.transform = "scaleX(" + progress + ")";
       }
-      if (!nav || reduceQuery.matches || document.body.classList.contains("menu-open")) return;
-      if (scroll < 48) nav.classList.remove("is-hidden");
-      else nav.classList.toggle("is-hidden", direction > 0);
+      if (nav) nav.classList.remove("is-hidden");
     }
 
     if (lenis) {

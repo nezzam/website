@@ -340,7 +340,7 @@ function buildHead(page, lang, products) {
   <link rel="alternate" hreflang="en" href="${page.enPath}">
   <link rel="alternate" hreflang="ar" href="${page.arPath}">
   <link rel="alternate" hreflang="x-default" href="${page.enPath}">
-  <meta name="theme-color" content="#070B12">
+  <meta name="theme-color" content="#F8FAFC">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nezam">
   <meta property="og:locale" content="${locale}">
@@ -367,15 +367,6 @@ function buildHead(page, lang, products) {
   <link rel="stylesheet" href="${prefix}vendor/lenis.css">
   <link rel="stylesheet" href="${prefix}css/styles.css">
   <script type="application/ld+json">${jsonLd(page, lang, products)}</script>
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("nezam-theme");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
 </head>`;
 }
 
@@ -491,18 +482,9 @@ function write404() {
   <title>Page not found | Nezam</title>
   <meta name="description" content="This page is not on the Nezam site.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#1a2b49">
+  <meta name="theme-color" content="#F8FAFC">
   <link rel="icon" type="image/svg+xml" href="assets/nezam-logo.svg">
   <link rel="stylesheet" href="css/styles.css">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem("nezam-theme");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
   <main id="main" class="section">

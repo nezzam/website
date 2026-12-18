@@ -26,6 +26,46 @@
     });
   }
 
+  const PAGE_SIZE = 12;
+  let page = 1;
+  let scrollOnPage = false;
+
+  function matches(card, needle, filter) {
+    const isFree = card.getAttribute("data-free") === "true";
+    const blob = (card.getAttribute("data-search") || card.textContent || "").toLowerCase();
+    const matchesFilter = filter === "all" || (filter === "free" ? isFree : !isFree);
+    const matchesQuery = !needle || blob.indexOf(needle) !== -1;
+    return matchesFilter && matchesQuery;
+  }
+
+  function renderPager(pages) {
+    const nav = document.getElementById("products-pager");
+    if (!nav) return;
+    nav.innerHTML = "";
+    if (pages <= 1) {
+      nav.hidden = true;
+      return;
+    }
+    nav.hidden = false;
+    function button(label, index, opts) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pager__btn" + (opts.current ? " is-current" : "");
+      btn.textContent = label;
+      if (opts.disabled) btn.disabled = true;
+      if (opts.current) btn.setAttribute("aria-current", "page");
+      btn.addEventListener("click", function () {
+        page = index;
+        scrollOnPage = true;
+        renderProducts();
+      });
+      nav.appendChild(btn);
+    }
+    button(t("products.prev"), page - 1, { disabled: page <= 1 });
+    for (let i = 1; i <= pages; i += 1) button(String(i), i, { current: i === page });
+    button(t("products.next"), page + 1, { disabled: page >= pages });
+  }
+
   function renderProducts() {
     const grid = document.getElementById("products-grid");
     if (!grid) return;
@@ -33,23 +73,34 @@
     const needle = query.trim().toLowerCase();
     const filter = currentFilter();
     const cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
-    let shown = 0;
-
-    cards.forEach(function (card) {
-      const isFree = card.getAttribute("data-free") === "true";
-      const blob = (card.getAttribute("data-search") || card.textContent || "").toLowerCase();
-      const matchesFilter = filter === "all" || (filter === "free" ? isFree : !isFree);
-      const matchesQuery = !needle || blob.indexOf(needle) !== -1;
-      const show = matchesFilter && matchesQuery;
-      card.hidden = !show;
-      if (show) shown += 1;
-    });
+    const found = cards.filter(function (card) { return matches(card, needle, filter); });
+    const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
+    if (page > pages) page = pages;
+    if (page < 1) page = 1;
+    const start = (page - 1) * PAGE_SIZE;
+    const visible = new Set(found.slice(start, start + PAGE_SIZE));
+    cards.forEach(function (card) { card.hidden = !visible.has(card); });
 
     const empty = document.getElementById("products-empty");
-    if (empty) empty.hidden = shown !== 0;
+    if (empty) empty.hidden = found.length !== 0;
     const count = document.getElementById("products-count");
-    if (count) count.textContent = t("products.showing").replace("{n}", String(shown));
+    if (count) {
+      const from = found.length ? start + 1 : 0;
+      const to = found.length ? Math.min(start + PAGE_SIZE, found.length) : 0;
+      count.textContent = t("products.showing")
+        .replace("{from}", String(from))
+        .replace("{to}", String(to))
+        .replace("{total}", String(found.length));
+    }
+    const clear = document.querySelector(".search__clear");
+    if (clear) clear.hidden = !query;
+    renderPager(found.length ? pages : 0);
     bindImageFallback(grid);
+    if (scrollOnPage) {
+      scrollOnPage = false;
+      const target = document.getElementById("apps-directory");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function initProductFilters() {
@@ -59,11 +110,26 @@
         buttons.forEach(function (item) {
           item.setAttribute("aria-pressed", item === btn ? "true" : "false");
         });
+        page = 1;
         renderProducts();
       });
     });
     const search = document.getElementById("product-search");
-    if (search) search.addEventListener("input", renderProducts);
+    if (search) {
+      search.addEventListener("input", function () {
+        page = 1;
+        renderProducts();
+      });
+    }
+    const clear = document.querySelector(".search__clear");
+    if (clear && search) {
+      clear.addEventListener("click", function () {
+        search.value = "";
+        page = 1;
+        search.focus();
+        renderProducts();
+      });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {

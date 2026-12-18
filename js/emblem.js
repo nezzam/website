@@ -73,6 +73,52 @@
     });
   }
 
+  var FLY = {
+    frame: ["-70px", "-36px"],
+    node: ["-90px", "10px"],
+    "gear-large": ["18px", "-80px"],
+    "gear-small": ["-36px", "-70px"],
+    circuit: ["64px", "-24px"],
+    hat: ["72px", "-48px"],
+    n: ["-84px", "18px"],
+    "z-top": ["80px", "-12px"],
+    "z-bottom": ["76px", "42px"],
+    server: ["0px", "28px"],
+    factory: ["48px", "72px"]
+  };
+
+  function assemble(svg) {
+    var names = Object.keys(FLY);
+    names.forEach(function (name, index) {
+      var el = svg.querySelector(".layer-" + name);
+      if (!el) return;
+      var target = el.parentNode.classList && el.parentNode.classList.contains("spin") ? el.parentNode : el;
+      if (target.parentNode.classList && target.parentNode.classList.contains("fly")) return;
+      var fly = document.createElementNS(svg.namespaceURI, "g");
+      fly.setAttribute("class", "fly");
+      fly.style.setProperty("--dx", FLY[name][0]);
+      fly.style.setProperty("--dy", FLY[name][1]);
+      fly.style.setProperty("--delay", (index * 0.045) + "s");
+      target.parentNode.insertBefore(fly, target);
+      fly.appendChild(target);
+    });
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      svg.classList.add("is-alive");
+      return;
+    }
+    svg.classList.add("is-assembling");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        svg.classList.remove("is-assembling");
+        svg.classList.add("is-assembled");
+        window.setTimeout(function () {
+          svg.classList.add("is-alive");
+        }, 1600);
+      });
+    });
+  }
+
   function mount(text) {
     var slots = document.querySelectorAll("[data-emblem]");
     slots.forEach(function (slot, index) {
@@ -85,7 +131,11 @@
       );
       slot.textContent = "";
       slot.appendChild(svg);
-      requestAnimationFrame(function () { armGears(svg); });
+      requestAnimationFrame(function () {
+        armGears(svg);
+        if (slot.hasAttribute("data-assemble")) assemble(svg);
+        else svg.classList.add("is-alive");
+      });
     });
   }
 
