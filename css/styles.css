@@ -1027,7 +1027,16 @@ html.has-cursor .cursor { display: block; }
 .nav__links a[href="contact.html"][aria-current="page"] { box-shadow: none; }
 
 .brand { flex: none; gap: 0.75rem; }
-.brand img.brand__mark { width: 42px; height: 46px; flex: none; display: block; }
+.brand img.brand__mark {
+  width: 40px;
+  height: 44px;
+  object-fit: contain;
+  flex: none;
+  display: block;
+  background: #fff;
+  border-radius: 8px;
+  padding: 2px;
+}
 .nav__inner {
   width: min(1440px, calc(100% - 1.25rem));
   max-width: calc(100% - 1.25rem);
@@ -1359,10 +1368,12 @@ body::after { display: none; }
   letter-spacing: -0.045em;
   color: #F6F7F9;
 }
+html[lang="ar"] .hero--logo h1 { line-height: 1.35; }
 html[lang="ar"] .hero__brand {
   font-family: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
   letter-spacing: 0;
-  line-height: 1.05;
+  line-height: 1.28;
+  padding-bottom: 0.08em;
 }
 .hero__line {
   display: block;
@@ -1374,7 +1385,13 @@ html[lang="ar"] .hero__brand {
   letter-spacing: -0.02em;
   color: #F6F7F9;
 }
-html[lang="ar"] .hero__line { letter-spacing: 0; line-height: 1.45; font-weight: 600; }
+html[lang="ar"] .hero__line {
+  letter-spacing: 0;
+  line-height: 1.7;
+  font-weight: 600;
+  margin-top: 0.65rem;
+  padding-bottom: 0.12em;
+}
 .hero--logo .lede { color: rgba(246, 247, 249, 0.72); margin-top: 1rem; unicode-bidi: isolate; }
 .hero--logo .kicker {
   color: #F6F7F9;
@@ -1391,6 +1408,7 @@ html[lang="ar"] .hero__line { letter-spacing: 0; line-height: 1.45; font-weight:
 .emblem-stage {
   height: min(72vh, 620px);
   perspective: 1000px;
+  background: radial-gradient(closest-side at 50% 46%, #f7f8f6 0%, #f7f8f6 62%, rgba(247, 248, 246, 0) 80%);
 }
 .emblem-stage .emblem {
   width: 100%;
@@ -1400,40 +1418,34 @@ html[lang="ar"] .hero__line { letter-spacing: 0; line-height: 1.45; font-weight:
 }
 
 .emblem { width: 100%; height: auto; display: block; overflow: visible; }
-.part { transition: opacity 0.45s ease; }
-.z-spark { filter: drop-shadow(0 0 6px rgba(240, 120, 41, 0.45)); }
-
-.is-live .gear { transform-box: fill-box; transform-origin: center; animation: gear-spin 9s linear infinite; }
-.is-live .gear--b { animation-duration: 6.4s; animation-direction: reverse; }
-.is-live .led { animation: led-blink 1.5s steps(2, end) infinite; }
-.is-live .led--b { animation-delay: 0.35s; }
-.is-live .led--c { animation-delay: 0.7s; }
-.is-live .trace { stroke-dasharray: 8 12; animation: trace-flow 2.8s linear infinite; }
-.is-live .trace--slow { animation-duration: 6s; }
-.is-live .spark {
-  offset-path: path("M48,104 L180,28 L312,104 L312,256 L180,332 L48,256 Z");
-  offset-rotate: 0deg;
-  animation: spark-ride 7.5s linear infinite;
-}
+.layer { transition: opacity 0.45s ease; }
+.emblem.is-live .spin-large { animation: gear-spin 18s linear infinite; }
+.emblem.is-live .spin-small { animation: gear-spin 11s linear infinite reverse; }
+.emblem.is-live .led { animation: led-blink 1.6s steps(2, end) infinite; }
+.emblem.is-live .led:nth-child(3n) { animation-delay: 0.25s; }
+.emblem.is-live .led:nth-child(3n + 1) { animation-delay: 0.55s; }
+.emblem-stage .is-live .layer-circuit { animation: circuit-pulse 3.2s ease-in-out infinite; }
 
 @keyframes gear-spin { to { transform: rotate(360deg); } }
-@keyframes led-blink { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0.2; } }
-@keyframes trace-flow { to { stroke-dashoffset: -80; } }
-@keyframes spark-ride { to { offset-distance: 100%; } }
+@keyframes led-blink { 0%, 42% { opacity: 1; } 52%, 100% { opacity: 0.25; } }
+@keyframes circuit-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 
-.emblem.is-focus-gears .part,
-.emblem.is-focus-hat .part,
-.emblem.is-focus-server .part,
-.emblem.is-focus-circuits .part,
-.emblem.is-focus-factory .part { opacity: 0.22; }
-.emblem.is-focus-gears .part-gears,
-.emblem.is-focus-gears .part-circuits,
-.emblem.is-focus-hat .part-hat,
-.emblem.is-focus-hat .part-mono,
-.emblem.is-focus-server .part-server,
-.emblem.is-focus-circuits .part-circuits,
-.emblem.is-focus-factory .part-factory,
-.emblem.is-focus-factory .part-mono { opacity: 1; }
+.emblem.is-focus-gears .layer,
+.emblem.is-focus-hat .layer,
+.emblem.is-focus-server .layer,
+.emblem.is-focus-circuits .layer,
+.emblem.is-focus-factory .layer { opacity: 0.28; }
+.emblem.is-focus-gears .layer-gear,
+.emblem.is-focus-gears .layer-frame,
+.emblem.is-focus-gears .layer-circuit,
+.emblem.is-focus-hat .layer-hat,
+.emblem.is-focus-hat .layer-z,
+.emblem.is-focus-server .layer-server,
+.emblem.is-focus-circuits .layer-circuit,
+.emblem.is-focus-circuits .layer-frame,
+.emblem.is-focus-circuits .layer-node,
+.emblem.is-focus-factory .layer-factory,
+.emblem.is-focus-factory .layer-z { opacity: 1; }
 
 .story { background: #070B12; color: #F6F7F9; }
 .story__pin { padding: 4.5rem 0 1rem; }
@@ -1446,7 +1458,14 @@ html[lang="ar"] .hero__line { letter-spacing: 0; line-height: 1.45; font-weight:
   padding: 1.35rem 0;
   border-top: 1px solid rgba(56, 198, 189, 0.28);
 }
-.story__mini { width: 88px; height: 88px; }
+.story__mini {
+  width: 88px;
+  height: 88px;
+  background: #f7f8f6;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+}
 .story__mini .emblem { width: 88px; height: 88px; }
 .story h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); color: #F6F7F9; }
 .story p { color: rgba(246, 247, 249, 0.78); margin-top: 0.45rem; max-width: 36rem; unicode-bidi: isolate; }
@@ -1473,6 +1492,7 @@ html[lang="ar"] .hero__line { letter-spacing: 0; line-height: 1.45; font-weight:
     display: flex;
     align-items: center;
     justify-content: center;
+    background: radial-gradient(closest-side at 50% 50%, #f7f8f6 0%, #f7f8f6 58%, rgba(247, 248, 246, 0) 78%);
   }
   .story__stage .emblem {
     width: auto;
@@ -1488,15 +1508,18 @@ html[lang="ar"] .hero__line { letter-spacing: 0; line-height: 1.45; font-weight:
   .story__pin[data-step="2"] .story__card[data-step="2"],
   .story__pin[data-step="3"] .story__card[data-step="3"],
   .story__pin[data-step="4"] .story__card[data-step="4"] { display: block; }
-  .story__pin .story__stage .part { opacity: 0.38; }
-  .story__pin[data-step="0"] .story__stage .part-gears,
-  .story__pin[data-step="0"] .story__stage .part-circuits { opacity: 1; }
-  .story__pin[data-step="1"] .story__stage .part-hat,
-  .story__pin[data-step="1"] .story__stage .part-mono { opacity: 1; }
-  .story__pin[data-step="2"] .story__stage .part-server { opacity: 1; }
-  .story__pin[data-step="3"] .story__stage .part-circuits { opacity: 1; }
-  .story__pin[data-step="4"] .story__stage .part-factory,
-  .story__pin[data-step="4"] .story__stage .part-mono { opacity: 1; }
+  .story__pin .story__stage .layer { opacity: 0.32; }
+  .story__pin[data-step="0"] .story__stage .layer-gear,
+  .story__pin[data-step="0"] .story__stage .layer-frame,
+  .story__pin[data-step="0"] .story__stage .layer-circuit { opacity: 1; }
+  .story__pin[data-step="1"] .story__stage .layer-hat,
+  .story__pin[data-step="1"] .story__stage .layer-z { opacity: 1; }
+  .story__pin[data-step="2"] .story__stage .layer-server { opacity: 1; }
+  .story__pin[data-step="3"] .story__stage .layer-circuit,
+  .story__pin[data-step="3"] .story__stage .layer-frame,
+  .story__pin[data-step="3"] .story__stage .layer-node { opacity: 1; }
+  .story__pin[data-step="4"] .story__stage .layer-factory,
+  .story__pin[data-step="4"] .story__stage .layer-z { opacity: 1; }
 }
 
 @media (max-width: 959px) {
@@ -1595,7 +1618,7 @@ html[lang="ar"] .hero__line { letter-spacing: 0; line-height: 1.45; font-weight:
   .svc-card__text { max-height: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gear, .led, .trace, .spark, .emblem { animation: none !important; }
+  .spin, .led, .layer-circuit, .emblem { animation: none !important; }
   .story__stage { display: none; }
   .story__pin {
     height: auto !important;

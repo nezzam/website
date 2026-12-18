@@ -244,7 +244,7 @@ function jsonLd(page, lang, products) {
       name: "Nezam",
       alternateName: "نظام",
       url: HOST + "/",
-      logo: HOST + "/assets/logo-full.png",
+      logo: HOST + "/assets/nezam-logo.svg",
       foundingDate: "2022",
       email: "info@nezam.co",
       telephone: "+201550935225",
@@ -356,7 +356,7 @@ function buildHead(page, lang, products) {
   <meta name="twitter:title" content="${esc(meta.title)}">
   <meta name="twitter:description" content="${esc(meta.description)}">
   <meta name="twitter:image" content="${HOST}/assets/og.png">
-  <link rel="icon" type="image/png" href="${prefix}assets/logo-icon.png">
+  <link rel="icon" type="image/svg+xml" href="${prefix}assets/nezam-logo.svg">
   <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png">
   <link rel="manifest" href="${prefix}site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -492,7 +492,7 @@ function write404() {
   <meta name="description" content="This page is not on the Nezam site.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1a2b49">
-  <link rel="icon" type="image/png" href="assets/logo-icon-transparent.png">
+  <link rel="icon" type="image/svg+xml" href="assets/nezam-logo.svg">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     (function () {
