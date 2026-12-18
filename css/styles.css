@@ -2261,11 +2261,7 @@ html[dir="rtl"] .spot__card { direction: rtl; text-align: start; }
   html[dir="rtl"] .spot__card.is-next { transform: translateX(calc(-50% - 62%)) scale(0.88); }
   .spot__card:not(.is-active) span,
   .spot__card:not(.is-active) strong { opacity: 0; }
-  .spot__arrow { width: 38px; height: 38px; font-size: 1.35rem; }
-  .spot__arrow--prev { left: 10px; right: auto; }
-  .spot__arrow--next { right: 10px; left: auto; }
-  html[dir="rtl"] .spot__arrow--prev { left: auto; right: 10px; }
-  html[dir="rtl"] .spot__arrow--next { right: auto; left: 10px; }
+  .spot__arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .spot__card { transition: none !important; }
