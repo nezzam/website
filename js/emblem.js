@@ -162,9 +162,8 @@
       slot.textContent = "";
       slot.appendChild(svg);
       requestAnimationFrame(function () {
-        var small = window.matchMedia("(max-width: 767px)").matches;
-        if (!small && svg.classList.contains("is-live")) armGears(svg);
-        if (!small && slot.hasAttribute("data-assemble")) assemble(svg);
+        if (svg.classList.contains("is-live")) armGears(svg);
+        if (slot.hasAttribute("data-assemble")) assemble(svg);
         else {
           svg.classList.add("is-alive");
           svg.classList.add("is-settled");

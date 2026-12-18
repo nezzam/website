@@ -1265,27 +1265,38 @@ html[lang="ar"] .hero .kicker { font-weight: 600; }
 .app-slide span { color: #e16328; font-family: var(--font-mono); font-size: 0.75rem; }
 
 .marquee {
+  direction: ltr;
   background: #0c1016;
   border-block: 1px solid rgba(244, 241, 234, 0.08);
   overflow: hidden;
+  max-width: 100%;
   padding: 1.1rem 0;
 }
 
 .marquee__track {
   display: flex;
   align-items: center;
-  gap: 3rem;
   width: max-content;
   animation: marquee 36s linear infinite;
+}
+
+.marquee__set {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  flex: 0 0 auto;
+  padding-inline-end: 3rem;
 }
 
 .marquee img, .marquee .client__word {
   height: 46px;
   width: auto;
   max-width: 140px;
+  flex-shrink: 0;
   object-fit: contain;
   filter: grayscale(1) contrast(0.9);
   opacity: 0.85;
+  white-space: nowrap;
 }
 
 @keyframes marquee {
@@ -1293,7 +1304,12 @@ html[lang="ar"] .hero .kicker { font-weight: 600; }
   to { transform: translateX(-50%); }
 }
 
-html[dir="rtl"] .marquee__track { animation-direction: reverse; }
+@keyframes marquee-rtl {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+html[dir="rtl"] .marquee__track { animation-name: marquee-rtl; }
 
 .closer {
   background: #07090e;
@@ -2126,8 +2142,6 @@ html[dir="rtl"] .card__body {
     background: #0F172A;
     box-shadow: 0 -6px 0 #0F172A, 0 6px 0 #0F172A;
   }
-  .emblem-stage .emblem,
-  .emblem-stage .emblem * { animation: none !important; }
 }
 
 .showcase { overflow: hidden; }
