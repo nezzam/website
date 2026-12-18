@@ -163,14 +163,118 @@
 
   window.NezamUI = { syncChrome };
 
-  function initAppMarquee() {
-    document.querySelectorAll(".app-marquee").forEach((el) => {
-      const pause = () => el.classList.add("is-paused");
-      const play = () => el.classList.remove("is-paused");
-      el.addEventListener("pointerdown", pause);
-      el.addEventListener("pointerup", play);
-      el.addEventListener("pointercancel", play);
-      el.addEventListener("pointerleave", play);
+  function initSpotlight() {
+    document.querySelectorAll("[data-spot]").forEach((root) => {
+      const cards = [...root.querySelectorAll(".spot__card")];
+      const view = root.querySelector(".spot__view");
+      const dots = root.querySelector(".spot__dots");
+      if (!cards.length || !view) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let index = 0;
+      let timer = 0;
+      let paused = false;
+      const n = cards.length;
+
+      cards.forEach((card, i) => { card.dataset.i = String(i); });
+
+      if (dots) {
+        cards.forEach((card, i) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "spot__dot";
+          dot.setAttribute("aria-label", card.querySelector("strong")?.textContent || String(i + 1));
+          dot.addEventListener("click", () => goTo(i));
+          dots.appendChild(dot);
+        });
+      }
+
+      function layout() {
+        const viewW = view.clientWidth;
+        const narrow = viewW < 700;
+        const cardW = Math.round(viewW * (narrow ? 0.74 : 0.45));
+        const step = Math.round(cardW * (narrow ? 0.8 : 0.86));
+        let tallest = 0;
+        cards.forEach((card) => {
+          card.style.width = cardW + "px";
+          const raw = Number(card.dataset.i) - index;
+          let delta = raw;
+          if (delta > n / 2) delta -= n;
+          if (delta < -n / 2) delta += n;
+          const active = delta === 0;
+          const near = Math.abs(delta) === 1;
+          card.classList.toggle("is-active", active);
+          card.classList.toggle("is-near", near);
+          card.style.zIndex = active ? "3" : near ? "2" : "0";
+          card.style.pointerEvents = Math.abs(delta) > 1 ? "none" : "auto";
+          card.style.transition = Math.abs(delta) > 1 || reduce ? "none" : "";
+          const scale = active ? 1 : 0.91;
+          const opacity = active ? 1 : near ? 0.6 : 0;
+          card.style.transform = "translateX(calc(-50% + " + (delta * step) + "px)) scale(" + scale + ")";
+          card.style.opacity = String(opacity);
+          tallest = Math.max(tallest, card.offsetHeight);
+        });
+        view.style.height = tallest + "px";
+        root.querySelectorAll(".spot__dot").forEach((dot, i) => {
+          dot.classList.toggle("is-on", i === index);
+          if (i === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      }
+
+      function goTo(i) {
+        index = ((i % n) + n) % n;
+        layout();
+        arm();
+      }
+
+      function arm() {
+        window.clearInterval(timer);
+        if (reduce || paused) return;
+        timer = window.setInterval(() => goTo(index + 1), 4500);
+      }
+
+      root.querySelector(".spot__arrow--prev")?.addEventListener("click", () => goTo(index - 1));
+      root.querySelector(".spot__arrow--next")?.addEventListener("click", () => goTo(index + 1));
+      cards.forEach((card) => {
+        card.addEventListener("click", (event) => {
+          if (Number(card.dataset.i) !== index) {
+            event.preventDefault();
+            goTo(Number(card.dataset.i));
+          }
+        });
+      });
+      root.addEventListener("keydown", (event) => {
+        const rtl = document.documentElement.dir === "rtl";
+        if (event.key === "ArrowRight") goTo(index + (rtl ? -1 : 1));
+        else if (event.key === "ArrowLeft") goTo(index + (rtl ? 1 : -1));
+        else return;
+        event.preventDefault();
+      });
+      const hold = () => { paused = true; arm(); };
+      const release = () => { paused = false; arm(); };
+      root.addEventListener("mouseenter", hold);
+      root.addEventListener("mouseleave", release);
+      root.addEventListener("focusin", hold);
+      root.addEventListener("focusout", (event) => {
+        if (!root.contains(event.relatedTarget)) release();
+      });
+      root.addEventListener("pointerdown", hold);
+      root.addEventListener("pointerup", release);
+      root.addEventListener("pointercancel", release);
+
+      let startX = 0;
+      root.addEventListener("touchstart", (event) => { startX = event.changedTouches[0].clientX; }, { passive: true });
+      root.addEventListener("touchend", (event) => {
+        const dx = event.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) < 36) return;
+        const rtl = document.documentElement.dir === "rtl";
+        const forward = dx < 0;
+        goTo(index + (forward === !rtl ? 1 : -1));
+      }, { passive: true });
+
+      window.addEventListener("resize", layout);
+      layout();
+      arm();
     });
   }
 
@@ -181,7 +285,7 @@
     initNavScroll();
     initForm();
     initFilters();
-    initAppMarquee();
+    initSpotlight();
     syncChrome();
   });
 })();

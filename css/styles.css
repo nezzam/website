@@ -2130,51 +2130,77 @@ html[dir="rtl"] .card__body {
   .emblem-stage .emblem * { animation: none !important; }
 }
 
-.app-marquee {
-  overflow: hidden;
-  direction: ltr;
-  margin-top: 1.5rem;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-}
-.app-marquee__track {
-  display: flex;
-  width: max-content;
-  direction: ltr;
-  animation: app-loop 42s linear infinite;
-}
-.app-marquee__set { display: flex; gap: 0.85rem; padding-inline-end: 0.85rem; }
-.app-marquee:hover .app-marquee__track,
-.app-marquee:focus-within .app-marquee__track,
-.app-marquee.is-paused .app-marquee__track { animation-play-state: paused; }
-html[dir="rtl"] .app-marquee__track { animation-direction: reverse; }
-html[dir="rtl"] .app-chip { direction: rtl; text-align: start; }
-.app-chip {
-  width: 268px;
-  flex: none;
+.showcase { overflow: hidden; }
+.spot {
   display: grid;
-  gap: 0.3rem;
-  background: #fff;
-  color: #0F172A;
-  text-decoration: none;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "prev view next" "dots dots dots";
+  align-items: center;
+  gap: 0.65rem 0.4rem;
+  margin-top: 1.25rem;
+}
+.spot__view {
+  grid-area: view;
+  position: relative;
   overflow: hidden;
-  padding-bottom: 0.75rem;
+  min-height: 220px;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
-.app-chip img { width: 100%; height: 132px; object-fit: cover; display: block; background: #eef2f6; }
-.app-chip span,
-.app-chip strong { padding-inline: 0.8rem; }
-.app-chip span { color: #1D8A8A; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; }
-.app-chip strong { font-size: 0.98rem; line-height: 1.3; letter-spacing: -0.02em; }
+.spot__arrow--prev { grid-area: prev; }
+.spot__arrow--next { grid-area: next; }
+html[dir="rtl"] .spot__arrow span { display: inline-block; transform: scaleX(-1); }
+.spot__arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #0D253F;
+  background: #fff;
+  color: #0D253F;
+  box-shadow: 0 4px 14px rgba(13, 37, 63, 0.12);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.spot__arrow:hover { border-color: #F07832; color: #F07832; }
+.spot__card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: grid;
+  gap: 0.35rem;
+  background: #fff;
+  color: #0D253F;
+  text-decoration: none;
+  border-radius: 16px;
+  overflow: hidden;
+  padding-bottom: 0.85rem;
+  box-shadow: 0 10px 28px rgba(13, 37, 63, 0.12);
+  transform-origin: center top;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.spot__card img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; background: #eef2f6; }
+.spot__card span,
+.spot__card strong { padding-inline: 0.9rem; }
+.spot__card span { color: #20837A; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; }
+.spot__card strong { font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.02em; }
+html[dir="rtl"] .spot__card { direction: rtl; text-align: start; }
 @media (max-width: 767px) {
-  .app-chip { width: 230px; }
-  .app-chip img { height: 112px; }
+  .spot__card:not(.is-active) span,
+  .spot__card:not(.is-active) strong { opacity: 0; }
+  .spot__arrow { width: 36px; height: 36px; font-size: 1.35rem; }
 }
+.spot__dots { grid-area: dots; display: flex; justify-content: center; gap: 0.4rem; }
+.spot__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #CBD5E1;
+  cursor: pointer;
+}
+.spot__dot.is-on { background: #0D253F; transform: scale(1.25); }
 @media (prefers-reduced-motion: reduce) {
-  .app-marquee__track { animation: none; }
-}
-@keyframes app-loop {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  .spot__card { transition: none !important; }
 }

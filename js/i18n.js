@@ -62,7 +62,9 @@
       "apps.kicker": "Apps",
       "apps.title": "Ready on the Odoo App Store.",
       "apps.lede": "A few of the modules we publish. The full list is on the apps page.",
-      "apps.all": "See all 63 apps",
+      "apps.all": "See all",
+      "apps.prev": "Previous app",
+      "apps.next": "Next app",
 
       "svc.1.title": "Odoo Customization",
       "svc.2.title": "Odoo Implementation",
@@ -248,7 +250,9 @@
       "apps.kicker": "التطبيقات",
       "apps.title": "جاهزة على متجر Odoo.",
       "apps.lede": "بعض الوحدات التي ننشرها. القائمة الكاملة في صفحة التطبيقات.",
-      "apps.all": "تصفح كل التطبيقات (63)",
+      "apps.all": "عرض الكل",
+      "apps.prev": "التطبيق السابق",
+      "apps.next": "التطبيق التالي",
 
       "svc.1.title": "تخصيص أودو",
       "svc.2.title": "تنفيذ أودو",
