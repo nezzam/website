@@ -2136,7 +2136,7 @@ html[dir="rtl"] .card__body {
 .spot__view { position: relative; overflow: hidden; min-height: 240px; }
 .spot__arrow {
   position: absolute;
-  top: 42%;
+  top: 50%;
   z-index: 5;
   display: grid;
   place-items: center;
@@ -2148,23 +2148,26 @@ html[dir="rtl"] .card__body {
   font-size: 1.55rem;
   line-height: 1;
   cursor: pointer;
+  transform: translateY(-50%);
 }
 .spot__arrow--prev {
-  left: calc(28% - 22px);
+  left: 16px;
+  right: auto;
   background: #fff;
   color: #0D253F;
   border: 1px solid rgba(13, 37, 63, 0.1);
   box-shadow: 0 6px 16px rgba(13, 37, 63, 0.16);
 }
 .spot__arrow--next {
-  right: calc(28% - 22px);
+  right: 16px;
+  left: auto;
   background: #0D253F;
   color: #fff;
   border: 0;
   box-shadow: 0 6px 18px rgba(13, 37, 63, 0.24);
 }
-html[dir="rtl"] .spot__arrow--prev { left: auto; right: calc(28% - 22px); }
-html[dir="rtl"] .spot__arrow--next { right: auto; left: calc(28% - 22px); }
+html[dir="rtl"] .spot__arrow--prev { left: auto; right: 16px; }
+html[dir="rtl"] .spot__arrow--next { right: auto; left: 16px; }
 .spot__arrow span {
   display: block;
   font-size: 0;
@@ -2258,11 +2261,11 @@ html[dir="rtl"] .spot__card { direction: rtl; text-align: start; }
   html[dir="rtl"] .spot__card.is-next { transform: translateX(calc(-50% - 62%)) scale(0.88); }
   .spot__card:not(.is-active) span,
   .spot__card:not(.is-active) strong { opacity: 0; }
-  .spot__arrow { width: 38px; height: 38px; font-size: 1.35rem; top: 40%; }
-  .spot__arrow--prev { left: calc(16% - 19px); right: auto; }
-  .spot__arrow--next { right: calc(16% - 19px); left: auto; }
-  html[dir="rtl"] .spot__arrow--prev { left: auto; right: calc(16% - 19px); }
-  html[dir="rtl"] .spot__arrow--next { right: auto; left: calc(16% - 19px); }
+  .spot__arrow { width: 38px; height: 38px; font-size: 1.35rem; }
+  .spot__arrow--prev { left: 10px; right: auto; }
+  .spot__arrow--next { right: 10px; left: auto; }
+  html[dir="rtl"] .spot__arrow--prev { left: auto; right: 10px; }
+  html[dir="rtl"] .spot__arrow--next { right: auto; left: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .spot__card { transition: none !important; }
