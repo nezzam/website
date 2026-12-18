@@ -2165,7 +2165,24 @@ html[dir="rtl"] .card__body {
 }
 html[dir="rtl"] .spot__arrow--prev { left: auto; right: calc(28% - 22px); }
 html[dir="rtl"] .spot__arrow--next { right: auto; left: calc(28% - 22px); }
-html[dir="rtl"] .spot__arrow span { display: inline-block; transform: scaleX(-1); }
+.spot__arrow span {
+  display: block;
+  font-size: 0;
+  line-height: 0;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.spot__arrow--prev span::after,
+.spot__arrow--next span::after {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1;
+  direction: ltr;
+}
+.spot__arrow--prev span::after { content: "‹"; }
+.spot__arrow--next span::after { content: "›"; }
+html[dir="rtl"] .spot__arrow--prev span::after { content: "›"; }
+html[dir="rtl"] .spot__arrow--next span::after { content: "‹"; }
 .spot__card {
   position: absolute;
   left: 50%;
