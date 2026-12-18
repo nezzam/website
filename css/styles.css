@@ -1426,9 +1426,15 @@ html[lang="ar"] .hero__line {
 }
 
 .emblem { width: 100%; height: auto; display: block; overflow: visible; }
-.layer { transition: opacity 0.45s ease; }
-.emblem.is-live.is-alive .spin-large { animation: gear-spin 18s linear infinite; }
-.emblem.is-live.is-alive .spin-small { animation: gear-spin 11s linear infinite reverse; }
+.story .layer { transition: opacity 0.45s ease; }
+.emblem-stage .layer-n,
+.emblem-stage [data-layer="letter-n"],
+.emblem-stage .layer-frame,
+.emblem-stage .layer-node,
+.emblem-stage .layer-z {
+  filter: none;
+  will-change: auto;
+}
 .emblem.is-live.is-alive .led { animation: led-blink 1.6s steps(2, end) infinite; }
 .emblem.is-live.is-alive .led:nth-child(3n) { animation-delay: 0.25s; }
 .emblem.is-live.is-alive .led:nth-child(3n + 1) { animation-delay: 0.55s; }
@@ -2084,4 +2090,42 @@ html[dir="rtl"] .card__body {
   html[lang="ar"] .page-head h1 { line-height: 1.45; }
   .page-head { padding-bottom: 1.4rem; }
   .section { padding: 2.4rem 0; }
+
+  .nav__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .nav__links + .nav__tools { margin-inline-start: auto; }
+  .nav .brand span,
+  .footer .lockup__name {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: nowrap;
+  }
+  .nav__toggle {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+  .nav__toggle span { display: none; }
+  .nav__toggle::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    border-radius: 999px;
+    background: #0F172A;
+    box-shadow: 0 -6px 0 #0F172A, 0 6px 0 #0F172A;
+  }
 }

@@ -41,13 +41,17 @@
     });
     Object.keys(LAYERS).forEach(function (name) {
       var el = svg.querySelector("#" + prefix + name);
-      if (el) el.setAttribute("class", LAYERS[name]);
+      if (!el) return;
+      el.setAttribute("class", LAYERS[name]);
+      el.setAttribute("data-layer", name);
+      el.removeAttribute("id");
     });
     svg.querySelectorAll(".layer-server rect").forEach(function (rect) {
       var w = parseFloat(rect.getAttribute("width") || "0");
       if (w > 0 && w < 20) rect.classList.add("led");
     });
     svg.setAttribute("class", "emblem" + (live ? " is-live" : "") + (focus ? " is-focus-" + focus : ""));
+    svg.setAttribute("shape-rendering", "geometricPrecision");
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", label || "Nezam");
     svg.removeAttribute("width");
@@ -55,22 +59,42 @@
     return svg;
   }
 
+  var spinning = [];
+  var spinStarted = false;
+
   function armGears(svg) {
+    if (!svg.classList.contains("is-live")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     ["gear-large", "gear-small"].forEach(function (name) {
       var el = svg.querySelector(".layer-" + name);
-      if (!el || el.parentNode.classList.contains("spin")) return;
+      if (!el || (el.parentNode.dataset && el.parentNode.dataset.spin)) return;
       var box = el.getBBox();
       if (!box.width || !box.height) return;
-      var cx = (box.x + box.width / 2) * 0.1;
-      var cy = 1600 - (box.y + box.height / 2) * 0.1;
       var wrap = document.createElementNS(svg.namespaceURI, "g");
-      wrap.setAttribute("class", "spin spin-" + (name === "gear-large" ? "large" : "small"));
+      wrap.dataset.spin = name === "gear-large" ? "18" : "-11";
+      wrap.dataset.cx = String((box.x + box.width / 2) * 0.1);
+      wrap.dataset.cy = String(1600 - (box.y + box.height / 2) * 0.1);
       el.parentNode.insertBefore(wrap, el);
       wrap.appendChild(el);
-      var vb = svg.viewBox.baseVal;
-      wrap.style.transformBox = "view-box";
-      wrap.style.transformOrigin = (cx / vb.width * 100) + "% " + (cy / vb.height * 100) + "%";
     });
+    spinning.push(svg);
+    if (!spinStarted) {
+      spinStarted = true;
+      requestAnimationFrame(spinFrame);
+    }
+  }
+
+  function spinFrame(now) {
+    spinning.forEach(function (svg) {
+      if (!svg.isConnected || !svg.classList.contains("is-alive")) return;
+      if (!svg.getClientRects().length) return;
+      svg.querySelectorAll("[data-spin]").forEach(function (wrap) {
+        var turns = now / (parseFloat(wrap.dataset.spin) * 1000);
+        var angle = (turns * 360).toFixed(2);
+        wrap.setAttribute("transform", "rotate(" + angle + " " + wrap.dataset.cx + " " + wrap.dataset.cy + ")");
+      });
+    });
+    requestAnimationFrame(spinFrame);
   }
 
   var FLY = {
