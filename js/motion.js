@@ -231,7 +231,7 @@
       };
     });
 
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
       document.querySelectorAll("[data-split]").forEach(splitElement);
 
     const heroLines = document.querySelectorAll(".hero .split-line__inner");
