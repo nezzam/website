@@ -1659,9 +1659,7 @@ body { background: #F8FAFC; color: #0F172A; }
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #ffffff;
   color: #0F172A;
   border-bottom: 1px solid #E2E8F0;
   z-index: 50;
@@ -2128,4 +2126,55 @@ html[dir="rtl"] .card__body {
     background: #0F172A;
     box-shadow: 0 -6px 0 #0F172A, 0 6px 0 #0F172A;
   }
+  .emblem-stage .emblem,
+  .emblem-stage .emblem * { animation: none !important; }
+}
+
+.app-marquee {
+  overflow: hidden;
+  direction: ltr;
+  margin-top: 1.5rem;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.app-marquee__track {
+  display: flex;
+  width: max-content;
+  direction: ltr;
+  animation: app-loop 42s linear infinite;
+}
+.app-marquee__set { display: flex; gap: 0.85rem; padding-inline-end: 0.85rem; }
+.app-marquee:hover .app-marquee__track,
+.app-marquee:focus-within .app-marquee__track,
+.app-marquee.is-paused .app-marquee__track { animation-play-state: paused; }
+html[dir="rtl"] .app-marquee__track { animation-direction: reverse; }
+html[dir="rtl"] .app-chip { direction: rtl; text-align: start; }
+.app-chip {
+  width: 268px;
+  flex: none;
+  display: grid;
+  gap: 0.3rem;
+  background: #fff;
+  color: #0F172A;
+  text-decoration: none;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  overflow: hidden;
+  padding-bottom: 0.75rem;
+}
+.app-chip img { width: 100%; height: 132px; object-fit: cover; display: block; background: #eef2f6; }
+.app-chip span,
+.app-chip strong { padding-inline: 0.8rem; }
+.app-chip span { color: #1D8A8A; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; }
+.app-chip strong { font-size: 0.98rem; line-height: 1.3; letter-spacing: -0.02em; }
+@media (max-width: 767px) {
+  .app-chip { width: 230px; }
+  .app-chip img { height: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-marquee__track { animation: none; }
+}
+@keyframes app-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }

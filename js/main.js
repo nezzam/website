@@ -163,6 +163,17 @@
 
   window.NezamUI = { syncChrome };
 
+  function initAppMarquee() {
+    document.querySelectorAll(".app-marquee").forEach((el) => {
+      const pause = () => el.classList.add("is-paused");
+      const play = () => el.classList.remove("is-paused");
+      el.addEventListener("pointerdown", pause);
+      el.addEventListener("pointerup", play);
+      el.addEventListener("pointercancel", play);
+      el.addEventListener("pointerleave", play);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initYear();
     initMenu();
@@ -170,6 +181,7 @@
     initNavScroll();
     initForm();
     initFilters();
+    initAppMarquee();
     syncChrome();
   });
 })();
