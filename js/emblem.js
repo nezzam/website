@@ -113,7 +113,13 @@
         svg.classList.remove("is-assembling");
         svg.classList.add("is-assembled");
         window.setTimeout(function () {
+          svg.querySelectorAll(".fly").forEach(function (fly) {
+            var parent = fly.parentNode;
+            while (fly.firstChild) parent.insertBefore(fly.firstChild, fly);
+            parent.removeChild(fly);
+          });
           svg.classList.add("is-alive");
+          svg.classList.add("is-settled");
         }, 1600);
       });
     });

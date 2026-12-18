@@ -297,6 +297,7 @@
         start: "top top",
         end: () => "+=" + window.innerHeight * (count - 1),
         pin: true,
+        pinType: "fixed",
         scrub: 0.45,
         invalidateOnRefresh: true,
         onUpdate(self) {
