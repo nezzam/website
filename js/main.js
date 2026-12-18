@@ -223,7 +223,7 @@
       function arm() {
         window.clearInterval(timer);
         if (reduce || paused) return;
-        timer = window.setInterval(() => goTo(index + 1), 4500);
+        timer = window.setInterval(() => goTo(index + 1), 2500);
       }
 
       root.querySelector(".spot__arrow--prev")?.addEventListener("click", () => goTo(index - 1));

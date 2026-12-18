@@ -1844,6 +1844,8 @@ body { background: #F8FAFC; color: #0F172A; }
 .story__mini { background: transparent; border-radius: 0; }
 .closer { padding: 5rem 0; }
 .closer .btn:not(.btn--solid) { color: #0F172A; border-color: #CBD5E1; }
+.clients-home .section__head { margin-bottom: 1.25rem; }
+.clients-home .showcase__all { margin-top: 1.1rem; }
 .marquee { background: #fff; }
 .footer { background: #fff; }
 .brand--badge { background: transparent; box-shadow: none; padding: 0; }
