@@ -1,182 +1,284 @@
 (function () {
   "use strict";
 
-  /* Theme */
-  function getTheme() {
-    const stored = localStorage.getItem("nezam-theme");
-    if (stored) return stored;
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  const PHONE = "201550935225";
+  const EMAIL = "info@nezam.co";
+
+  function t(key) {
+    return window.NezamI18n ? window.NezamI18n.t(key) : key;
   }
 
-  function setTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("nezam-theme", theme);
-    updateThemeIcon(theme);
-  }
-
-  function updateThemeIcon(theme) {
-    document.querySelectorAll(".theme-toggle").forEach(btn => {
-      btn.innerHTML = theme === "dark"
-        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-      btn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  function initYear() {
+    const year = String(new Date().getFullYear());
+    document.querySelectorAll("[data-year]").forEach((el) => {
+      el.textContent = year;
     });
   }
 
-  function toggleTheme() {
-    const current = document.documentElement.getAttribute("data-theme") || getTheme();
-    setTheme(current === "dark" ? "light" : "dark");
+  function initMenu() {
+    const toggle = document.querySelector(".nav__toggle");
+    const panel = document.getElementById("nav-panel");
+    if (!toggle || !panel) return;
+
+    function close() {
+      panel.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", t("nav.open"));
+      document.body.classList.remove("menu-open");
+      if (window.NezamMotion && window.NezamMotion.lenis) window.NezamMotion.lenis.start();
+    }
+
+    function open() {
+      panel.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", t("nav.close"));
+      document.body.classList.add("menu-open");
+      if (window.NezamMotion && window.NezamMotion.lenis) window.NezamMotion.lenis.stop();
+    }
+
+    toggle.addEventListener("click", () => {
+      if (panel.hidden) open();
+      else close();
+    });
+
+    panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") close();
+    });
+
+    window.NezamUI = window.NezamUI || {};
+    window.NezamUI.closeMenu = close;
   }
 
-  /* Navbar scroll */
-  function initNavbar() {
-    const navbar = document.querySelector(".navbar");
-    if (!navbar) return;
-
-    const onScroll = () => {
-      navbar.classList.toggle("scrolled", window.scrollY > 20);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
-    document.querySelectorAll(".navbar__link, .mobile-menu__link").forEach(link => {
+  function markCurrent() {
+    const page = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav__links a, #nav-panel a").forEach((link) => {
       const href = link.getAttribute("href");
-      if (href === currentPage || (currentPage === "" && href === "index.html")) {
-        link.classList.add("active");
+      if (href === page || ((page === "" || page === "/") && href === "index.html")) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
       }
     });
   }
 
-  /* Mobile menu */
-  function initMobileMenu() {
-    const toggle = document.querySelector(".navbar__toggle");
-    const menu = document.querySelector(".mobile-menu");
-    if (!toggle || !menu) return;
-
-    toggle.addEventListener("click", () => {
-      const isOpen = menu.classList.toggle("open");
-      toggle.classList.toggle("active", isOpen);
-      document.body.classList.toggle("menu-open", isOpen);
-    });
-
-    menu.querySelectorAll(".mobile-menu__link").forEach(link => {
-      link.addEventListener("click", () => {
-        menu.classList.remove("open");
-        toggle.classList.remove("active");
-        document.body.classList.remove("menu-open");
-      });
-    });
+  function initNavScroll() {
+    const nav = document.querySelector(".nav");
+    if (!nav) return;
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      nav.classList.toggle("is-scrolled", y > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
-  /* Scroll reveal */
-  function initReveal() {
-    const elements = document.querySelectorAll(".reveal");
-    if (!elements.length) return;
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    elements.forEach(el => observer.observe(el));
+  function composeMessage(form) {
+    const lang = document.documentElement.lang === "ar" ? "ar" : "en";
+    const labels = lang === "ar"
+      ? { name: "الاسم", email: "البريد", phone: "الهاتف", service: "الخدمة", message: "الرسالة" }
+      : { name: "Name", email: "Email", phone: "Phone", service: "Service", message: "Message" };
+    const service = form.elements.service;
+    const serviceText = service && service.selectedOptions[0]
+      ? service.selectedOptions[0].textContent.trim()
+      : "";
+    const value = (name) => (form.elements[name].value || "").trim();
+    return [
+      labels.name + ": " + value("name"),
+      labels.email + ": " + value("email"),
+      labels.phone + ": " + (value("phone") || "—"),
+      labels.service + ": " + serviceText,
+      labels.message + ":",
+      value("message")
+    ].join("\n");
   }
 
-  /* Marquee loop */
-  function initMarquee() {
-    const track = document.querySelector(".marquee__track");
-    if (!track || track.dataset.cloned) return;
-
-    const items = Array.from(track.children);
-    items.forEach(item => {
-      track.appendChild(item.cloneNode(true));
-    });
-    track.dataset.cloned = "true";
+  function setStatus(form, message, linkHref, linkLabel) {
+    const status = form.querySelector(".form-status");
+    if (!status) return;
+    status.replaceChildren();
+    status.append(document.createTextNode(message));
+    if (linkHref) {
+      status.append(document.createElement("br"));
+      const link = document.createElement("a");
+      link.href = linkHref;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = linkLabel;
+      status.append(link);
+    }
   }
 
-  /* Portfolio filter */
-  function initPortfolioFilter() {
-    const filters = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".portfolio-card");
-    if (!filters.length || !cards.length) return;
-
-    filters.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filters.forEach(f => f.classList.remove("active"));
-        btn.classList.add("active");
-        const category = btn.dataset.filter;
-
-        cards.forEach(card => {
-          const show = category === "all" || card.dataset.category === category;
-          card.style.display = show ? "" : "none";
-          if (show) {
-            card.classList.remove("visible");
-            requestAnimationFrame(() => card.classList.add("visible"));
-          }
-        });
-      });
-    });
-  }
-
-  /* Contact form */
-  function initContactForm() {
+  function initForm() {
     const form = document.getElementById("contact-form");
     if (!form) return;
+    const emailBtn = document.getElementById("email-send");
 
-    form.addEventListener("submit", e => {
-      e.preventDefault();
-      const lang = localStorage.getItem("nezam-lang") || "en";
-      const msg = lang === "ar"
-        ? "شكراً! تم إرسال رسالتك. سنتواصل معك قريباً."
-        : "Thank you! Your message has been sent. We'll be in touch soon.";
-
-      const notice = document.createElement("div");
-      notice.className = "form-success";
-      notice.style.cssText = "padding:16px;background:var(--teal-dim);border:1px solid var(--teal);border-radius:12px;color:var(--teal);margin-top:16px;text-align:center;font-weight:500;";
-      notice.textContent = msg;
-
-      const existing = form.querySelector(".form-success");
-      if (existing) existing.remove();
-
-      form.appendChild(notice);
-      form.reset();
-
-      setTimeout(() => notice.remove(), 5000);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const text = composeMessage(form);
+      const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener,noreferrer");
+      setStatus(form, t("contact.opened.whatsapp"), url, t("contact.blocked.link"));
     });
-  }
 
-  /* Bind controls */
-  function bindControls() {
-    document.querySelectorAll(".theme-toggle").forEach(btn => {
-      btn.addEventListener("click", toggleTheme);
-    });
-    document.querySelectorAll(".lang-toggle").forEach(btn => {
-      btn.addEventListener("click", toggleLang);
-    });
-  }
-
-  /* Init */
-  document.addEventListener("DOMContentLoaded", () => {
-    setTheme(getTheme());
-    bindControls();
-    initNavbar();
-    initMobileMenu();
-    initReveal();
-    initMarquee();
-    initPortfolioFilter();
-    initContactForm();
-  });
-
-  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
-    if (!localStorage.getItem("nezam-theme")) {
-      setTheme(e.matches ? "light" : "dark");
+    if (emailBtn) {
+      emailBtn.addEventListener("click", () => {
+        if (!form.reportValidity()) return;
+        const text = composeMessage(form);
+        const href = "mailto:" + EMAIL
+          + "?subject=" + encodeURIComponent(t("contact.subject"))
+          + "&body=" + encodeURIComponent(text);
+        window.location.href = href;
+        setStatus(form, t("contact.opened.email"));
+      });
     }
+  }
+
+  function initFilters() {
+    const buttons = document.querySelectorAll("[data-filter]");
+    const cards = document.querySelectorAll("[data-category]");
+    if (!buttons.length || !cards.length) return;
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        buttons.forEach((item) => item.setAttribute("aria-pressed", item === btn ? "true" : "false"));
+        cards.forEach((card) => {
+          const show = filter === "all" || card.getAttribute("data-category") === filter;
+          card.hidden = !show;
+        });
+      });
+    });
+  }
+
+  function syncChrome() {
+    const panel = document.getElementById("nav-panel");
+    const toggle = document.querySelector(".nav__toggle");
+    if (toggle && panel) {
+      toggle.setAttribute("aria-label", panel.hidden ? t("nav.open") : t("nav.close"));
+    }
+  }
+
+  window.NezamUI = { syncChrome };
+
+  function initSpotlight() {
+    document.querySelectorAll("[data-spot]").forEach((root) => {
+      const cards = [...root.querySelectorAll(".spot__card")];
+      const view = root.querySelector(".spot__view");
+      const dots = root.querySelector(".spot__dots");
+      if (!cards.length || !view) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let index = 0;
+      let timer = 0;
+      let paused = false;
+      const n = cards.length;
+
+      cards.forEach((card, i) => { card.dataset.i = String(i); });
+
+      if (dots) {
+        cards.forEach((card, i) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "spot__dot";
+          dot.setAttribute("aria-label", card.querySelector("strong")?.textContent || String(i + 1));
+          dot.addEventListener("click", () => goTo(i));
+          dots.appendChild(dot);
+        });
+      }
+
+      function layout() {
+        let tallest = 0;
+        cards.forEach((card) => {
+          card.style.width = "";
+          card.style.transform = "";
+          card.style.opacity = "";
+          card.style.zIndex = "";
+          const raw = Number(card.dataset.i) - index;
+          let delta = raw;
+          if (delta > n / 2) delta -= n;
+          if (delta < -n / 2) delta += n;
+          card.classList.toggle("is-active", delta === 0);
+          card.classList.toggle("is-prev", delta === -1);
+          card.classList.toggle("is-next", delta === 1);
+          card.classList.toggle("is-far", Math.abs(delta) > 1);
+          card.style.transition = Math.abs(delta) > 1 || reduce ? "none" : "";
+          tallest = Math.max(tallest, card.offsetHeight);
+        });
+        view.style.height = (tallest + 28) + "px";
+        root.querySelectorAll(".spot__dot").forEach((dot, i) => {
+          dot.classList.toggle("is-on", i === index);
+          if (i === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      }
+
+      function goTo(i) {
+        index = ((i % n) + n) % n;
+        layout();
+        arm();
+      }
+
+      function arm() {
+        window.clearInterval(timer);
+        if (reduce || paused) return;
+        timer = window.setInterval(() => goTo(index + 1), 2500);
+      }
+
+      root.querySelector(".spot__arrow--prev")?.addEventListener("click", () => goTo(index - 1));
+      root.querySelector(".spot__arrow--next")?.addEventListener("click", () => goTo(index + 1));
+      cards.forEach((card) => {
+        card.addEventListener("click", (event) => {
+          if (Number(card.dataset.i) !== index) {
+            event.preventDefault();
+            goTo(Number(card.dataset.i));
+          }
+        });
+      });
+      root.addEventListener("keydown", (event) => {
+        const rtl = document.documentElement.dir === "rtl";
+        if (event.key === "ArrowRight") goTo(index + (rtl ? -1 : 1));
+        else if (event.key === "ArrowLeft") goTo(index + (rtl ? 1 : -1));
+        else return;
+        event.preventDefault();
+      });
+      const hold = () => { paused = true; arm(); };
+      const release = () => { paused = false; arm(); };
+      root.addEventListener("mouseenter", hold);
+      root.addEventListener("mouseleave", release);
+      root.addEventListener("focusin", hold);
+      root.addEventListener("focusout", (event) => {
+        if (!root.contains(event.relatedTarget)) release();
+      });
+      root.addEventListener("pointerdown", hold);
+      root.addEventListener("pointerup", release);
+      root.addEventListener("pointercancel", release);
+
+      let startX = 0;
+      root.addEventListener("touchstart", (event) => { startX = event.changedTouches[0].clientX; }, { passive: true });
+      root.addEventListener("touchend", (event) => {
+        const dx = event.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) < 36) return;
+        const rtl = document.documentElement.dir === "rtl";
+        const forward = dx < 0;
+        goTo(index + (forward === !rtl ? 1 : -1));
+      }, { passive: true });
+
+      window.addEventListener("resize", layout);
+      layout();
+      arm();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initYear();
+    initMenu();
+    markCurrent();
+    initNavScroll();
+    initForm();
+    initFilters();
+    initSpotlight();
+    syncChrome();
   });
 })();

@@ -1,0 +1,963 @@
+[
+  {
+    "technical": "nz_pos_list_view",
+    "title": "POS Product List View",
+    "titleAr": "عرض قائمة منتجات نقطة البيع",
+    "summary": "Toggle between Grid and List view for POS products with configurable columns",
+    "summaryAr": "التبديل بين الشبكة والقائمة لمنتجات نقطة البيع، مع تحديد عدد الأعمدة",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106685",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_list_view"
+  },
+  {
+    "technical": "nz_list_column_reorder",
+    "title": "List Column Reorder",
+    "titleAr": "إعادة ترتيب أعمدة القائمة",
+    "summary": "Drag and drop column reordering for list views and One2many fields",
+    "summaryAr": "سحب الأعمدة لإعادة ترتيبها في عروض القائمة وحقول One2many",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106703",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_list_column_reorder"
+  },
+  {
+    "technical": "nz_sale_to_purchase",
+    "title": "Quick Create Purchase Order From Sale Order",
+    "titleAr": "أمر شراء سريع من أمر البيع",
+    "summary": "Create Purchase Orders directly from Sales Quotations",
+    "summaryAr": "إنشاء أمر شراء مباشرة من عرض سعر البيع",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106723",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_sale_to_purchase"
+  },
+  {
+    "technical": "nz_chatter_position",
+    "title": "Flexible Chatter Position & Resize",
+    "titleAr": "موضع المحادثة وحجمها",
+    "summary": "Resize, hide/show, and reposition the Chatter panel per user",
+    "summaryAr": "تغيير حجم لوحة المحادثة وإظهارها أو إخفاؤها ونقلها لكل مستخدم",
+    "price": "32.64",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106681",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_chatter_position"
+  },
+  {
+    "technical": "nz_pos_offline_cache",
+    "title": "POS Offline Cache",
+    "titleAr": "ذاكرة نقطة البيع دون اتصال",
+    "summary": "Allow Odoo POS to work fully offline even after a page reload",
+    "summaryAr": "تشغيل نقطة البيع بدون اتصال حتى بعد إعادة تحميل الصفحة",
+    "price": "51.31",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106704",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_offline_cache"
+  },
+  {
+    "technical": "nz_pos_cross_branch_refund",
+    "title": "POS Cross-Branch Refund",
+    "titleAr": "إرجاع نقطة البيع بين الفروع",
+    "summary": "Allow POS refund/return on orders from any POS branch with source-POS visibility and cross-branch warning",
+    "summaryAr": "إرجاع طلبات نقطة البيع من أي فرع، مع إظهار الفرع الأصلي وتنبيه عند اختلاف الفرع",
+    "price": "46.65",
+    "free": false,
+    "versions": [
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106688",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_cross_branch_refund"
+  },
+  {
+    "technical": "nz_inventory_reports",
+    "title": "Inventory Reports",
+    "titleAr": "تقارير المخزون",
+    "summary": "Advanced inventory analysis reports with List, Graph, PDF and Excel",
+    "summaryAr": "تقارير تحليل للمخزون: قائمة، ورسم، وPDF، وإكسل",
+    "price": "46.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106672",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_inventory_reports"
+  },
+  {
+    "technical": "nz_pos_weighted_barcode",
+    "title": "POS Weighted Barcode",
+    "titleAr": "باركود وزني لنقطة البيع",
+    "summary": "Generate and print weighted barcodes for POS scale products",
+    "summaryAr": "إنشاء وطباعة باركود وزني لمنتجات الميزان في نقطة البيع",
+    "price": "46.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106721",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_weighted_barcode"
+  },
+  {
+    "technical": "nz_pos_restaurant_sync",
+    "title": "POS Restaurant Real-Time Sync",
+    "titleAr": "مزامنة مطاعم نقطة البيع",
+    "summary": "Real-time synchronization for POS restaurant across all terminals",
+    "summaryAr": "مزامنة فورية لنقطة بيع المطاعم بين كل الأجهزة",
+    "price": "14.00",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106701",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_restaurant_sync"
+  },
+  {
+    "technical": "nz_po_translator",
+    "title": "PO Translator",
+    "titleAr": "مترجم ملفات PO",
+    "summary": "Translate module PO files directly inside Odoo with smart suggestions",
+    "summaryAr": "ترجمة ملفات PO للوحدات من داخل أودو مع اقتراحات",
+    "price": "18.66",
+    "free": false,
+    "versions": [
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106706",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_po_translator"
+  },
+  {
+    "technical": "nz_currency_rate",
+    "title": "Automatic & Manual Currency Exchange Rate",
+    "titleAr": "سعر الصرف الآلي واليدوي",
+    "summary": "Exchange Currency Rate - Automatic & Manual Control",
+    "summaryAr": "سعر الصرف: تحديث تلقائي أو إدخال يدوي",
+    "price": "14.00",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106692",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_currency_rate"
+  },
+  {
+    "technical": "nz_pos_refund_reason",
+    "title": "POS Refund Reason",
+    "titleAr": "سبب إرجاع نقطة البيع",
+    "summary": "Select and manage refund reasons in Point of Sale",
+    "summaryAr": "اختيار أسباب الإرجاع وإدارتها في نقطة البيع",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106693",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_refund_reason"
+  },
+  {
+    "technical": "nz_pos_table_amount",
+    "title": "POS Table Amount",
+    "titleAr": "مبلغ الطاولة في نقطة البيع",
+    "summary": "Display order total amount on each table in the POS floor plan",
+    "summaryAr": "إظهار إجمالي الطلب على كل طاولة في مخطط الصالة",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106709",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_table_amount"
+  },
+  {
+    "technical": "nz_pos_product_ref",
+    "title": "POS Product Internal Reference",
+    "titleAr": "المرجع الداخلي في نقطة البيع",
+    "summary": "Shows the internal reference above the product name on POS product cards",
+    "summaryAr": "إظهار المرجع الداخلي فوق اسم المنتج في بطاقة نقطة البيع",
+    "price": "5.59",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106712",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_product_ref"
+  },
+  {
+    "technical": "nz_password_policy",
+    "title": "Password Security Manager",
+    "titleAr": "سياسة كلمات المرور",
+    "summary": "Configurable password policy for users and signup",
+    "summaryAr": "سياسة كلمة مرور قابلة للضبط للمستخدمين والتسجيل",
+    "price": "4.66",
+    "free": false,
+    "versions": [
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106667",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_password_policy"
+  },
+  {
+    "technical": "nz_ctrl_click_new_tab",
+    "title": "CTRL + Click to Open New Tab",
+    "titleAr": "Ctrl مع النقر يفتح لسانًا جديدًا",
+    "summary": "Hold CTRL (or Cmd on macOS) and click any record to open it in a new browser tab.",
+    "summaryAr": "اضغط Ctrl (أو Cmd على ماك) مع النقر لفتح أي سجل في لسان جديد",
+    "price": null,
+    "free": true,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=29837139",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_ctrl_click_new_tab"
+  },
+  {
+    "technical": "nz_sale_order_payment_status",
+    "title": "Sale order Payment Status",
+    "titleAr": "حالة دفع أمر البيع",
+    "summary": "Payment status, paid amount, remaining amount and progress on quotations",
+    "summaryAr": "حالة الدفع والمبلغ المدفوع والمتبقي ونسبة التقدم على عروض الأسعار",
+    "price": null,
+    "free": true,
+    "versions": [
+      "15.0",
+      "16.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=29837137",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_sale_order_payment_status"
+  },
+  {
+    "technical": "nz_custom_account_cleaner",
+    "title": "Chart of Accounts Cleanup & Restore",
+    "titleAr": "تنظيف دليل الحسابات واستعادته",
+    "summary": "Advanced module to delete all accounts with detailed tracking",
+    "summaryAr": "حذف الحسابات مع تتبع تفصيلي لما حُذف",
+    "price": null,
+    "free": true,
+    "versions": [
+      "15.0",
+      "16.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=29837136",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_custom_account_cleaner"
+  },
+  {
+    "technical": "nz_transfer_line_destination",
+    "title": "Multi Destination Location Stock Transfer Line",
+    "titleAr": "وجهة لكل بند تحويل",
+    "summary": "Set destination location per operation line in transfers",
+    "summaryAr": "تحديد موقع الوجهة لكل بند في التحويلات المخزنية",
+    "price": null,
+    "free": true,
+    "versions": [
+      "15.0",
+      "16.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=29837138",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_transfer_line_destination"
+  },
+  {
+    "technical": "nz_pos_receipt_designer",
+    "title": "POS Receipt Designer",
+    "titleAr": "مصمم إيصال نقطة البيع",
+    "summary": "Design and customize POS receipts with drag-and-drop editor, QR codes, multiple templates, and dynamic product columns",
+    "summaryAr": "تصميم إيصالات نقطة البيع بمحرر سحب وإفلات، ورموز QR، وقوالب، وأعمدة منتجات إضافية",
+    "price": "93.30",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106675",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_receipt_designer"
+  },
+  {
+    "technical": "nz_journal_commission",
+    "title": "Journal Commission (Bank commission)",
+    "titleAr": "عمولة اليومية (عمولة البنك)",
+    "summary": "",
+    "summaryAr": "",
+    "price": "4.66",
+    "free": false,
+    "versions": [
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106670",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_journal_commission"
+  },
+  {
+    "technical": "nz_dynamic_report",
+    "title": "Dynamic Report Templates & PDF Layouts",
+    "titleAr": "قوالب تقارير وتخطيطات PDF",
+    "summary": "Create dynamic HTML templates, choose layout (basic/external/html_container), select paper formats, and print professional PDF reports.",
+    "summaryAr": "قوالب HTML للتقارير مع اختيار التخطيط وحجم الورق وطباعة PDF",
+    "price": "93.30",
+    "free": false,
+    "versions": [
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106722",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_dynamic_report"
+  },
+  {
+    "technical": "nz_crm_multi_company_stages",
+    "title": "CRM Multi Company Stages",
+    "titleAr": "مراحل CRM لكل شركة",
+    "summary": "Multi-Company-Specific CRM Stages",
+    "summaryAr": "مراحل CRM خاصة بكل شركة",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106690",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_crm_multi_company_stages"
+  },
+  {
+    "technical": "nz_chatter_cleaner",
+    "title": "Chatter Cleaner",
+    "titleAr": "تنظيف المحادثة",
+    "summary": "Clear all chatter messages, activities, and attachments with one click",
+    "summaryAr": "مسح رسائل المحادثة والأنشطة والمرفقات بنقرة واحدة",
+    "price": "4.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106729",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_chatter_cleaner"
+  },
+  {
+    "technical": "nz_chatter_export_pdf",
+    "title": "Chatter Export to PDF",
+    "titleAr": "تصدير المحادثة إلى PDF",
+    "summary": "Print the live chatter UI to PDF with one click — same look as on screen",
+    "summaryAr": "طباعة المحادثة كما تظهر على الشاشة إلى PDF",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106717",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_chatter_export_pdf"
+  },
+  {
+    "technical": "nz_chatter_search",
+    "title": "Chatter Search & Filter",
+    "titleAr": "بحث وتصفية المحادثة",
+    "summary": "Live client-side search filter inside the Chatter panel",
+    "summaryAr": "بحث فوري داخل لوحة المحادثة من المتصفح دون طلب إضافي للخادم",
+    "price": "4.66",
+    "free": false,
+    "versions": [
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106697",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_chatter_search"
+  },
+  {
+    "technical": "nz_section_delete_only",
+    "title": "Delete Section Only",
+    "titleAr": "حذف القسم فقط",
+    "summary": "Delete section or subsection lines without removing their child items",
+    "summaryAr": "حذف سطر القسم أو القسم الفرعي دون حذف البنود التابعة له",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106713",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_section_delete_only"
+  },
+  {
+    "technical": "nz_device_restriction",
+    "title": "Device Restriction",
+    "titleAr": "تقييد الأجهزة",
+    "summary": "Restrict user login to specific registered devices",
+    "summaryAr": "قصر دخول المستخدم على أجهزة مسجّلة",
+    "price": "46.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106731",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_device_restriction"
+  },
+  {
+    "technical": "nz_lines_analysis",
+    "title": "Document Lines Analysis",
+    "titleAr": "تحليل بنود المستندات",
+    "summary": "Analyze sale, purchase, stock and accounting document lines",
+    "summaryAr": "تحليل بنود مستندات البيع والشراء والمخزون والحسابات",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106691",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_lines_analysis"
+  },
+  {
+    "technical": "nz_export_access_control",
+    "title": "Export Access Control",
+    "titleAr": "التحكم في صلاحية التصدير",
+    "summary": "Restrict export functionality by user and model",
+    "summaryAr": "تقييد التصدير حسب المستخدم والنموذج",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106714",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_export_access_control"
+  },
+  {
+    "technical": "nz_flexible_search",
+    "title": "Flexible Search",
+    "titleAr": "بحث مرن",
+    "summary": "Flexible word-order search with Default, OR, and AND modes",
+    "summaryAr": "بحث بترتيب كلمات مرن: الوضع الافتراضي، أو، و",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106682",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_flexible_search"
+  },
+  {
+    "technical": "nz_geo_base",
+    "title": "Geo Base - Geo Polygon Map Widget",
+    "titleAr": "خريطة المضلعات الجغرافية",
+    "summary": "Reusable geographic polygon map field widget",
+    "summaryAr": "حقل خريطة لرسم مضلعات جغرافية وإعادة استخدامه",
+    "price": "93.30",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106684",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_geo_base"
+  },
+  {
+    "technical": "nz_global_pagination",
+    "title": "Global Pagination Limit",
+    "titleAr": "حد الترقيم العام",
+    "summary": "Define a global record limit for list, tree, and kanban views from Settings",
+    "summaryAr": "حد عام لعدد السجلات في القائمة والشجرة وكانبان من الإعدادات",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106719",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_global_pagination"
+  },
+  {
+    "technical": "nz_login_as_user",
+    "title": "Login as Any User",
+    "titleAr": "الدخول كأي مستخدم",
+    "summary": "Switch into any user account instantly from the Odoo systray",
+    "summaryAr": "الدخول إلى حساب أي مستخدم من شريط أودو",
+    "price": "23.32",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106702",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_login_as_user"
+  },
+  {
+    "technical": "nz_odoo_renamer",
+    "title": "Odoo Renamer",
+    "titleAr": "إعادة تسمية أودو",
+    "summary": "Rename field labels, button texts, and tab names without code",
+    "summaryAr": "تغيير تسميات الحقول ونصوص الأزرار وأسماء التبويبات بدون كود",
+    "price": "46.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106708",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_odoo_renamer"
+  },
+  {
+    "technical": "nz_pos_auto_lock",
+    "title": "POS Auto Lock",
+    "titleAr": "قفل تلقائي لنقطة البيع",
+    "summary": "Automatically lock POS screen after inactivity period",
+    "summaryAr": "قفل شاشة نقطة البيع تلقائيًا بعد مدة خمول",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106728",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_auto_lock"
+  },
+  {
+    "technical": "nz_pos_backend_session_close",
+    "title": "POS Backend Session Close",
+    "titleAr": "إغلاق جلسة نقطة البيع من الخلفية",
+    "summary": "Close POS sessions from the backend with cash and card reconciliation",
+    "summaryAr": "إغلاق جلسات نقطة البيع من الواجهة الخلفية مع تسوية النقد والبطاقة",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106698",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_backend_session_close"
+  },
+  {
+    "technical": "nz_pos_cart_right",
+    "title": "POS Cart on Right Side",
+    "titleAr": "سلة نقطة البيع على اليمين",
+    "summary": "Move the POS order cart to the right side of the screen",
+    "summaryAr": "نقل سلة الطلب في نقطة البيع إلى يمين الشاشة",
+    "price": "5.59",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106730",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_cart_right"
+  },
+  {
+    "technical": "nz_pos_customer_payment_methods",
+    "title": "POS Customer Payment Methods",
+    "titleAr": "طرق دفع العميل في نقطة البيع",
+    "summary": "Allow customers to have specific payment methods in POS",
+    "summaryAr": "تحديد طرق دفع معيّنة لكل عميل في نقطة البيع",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106689",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_customer_payment_methods"
+  },
+  {
+    "technical": "nz_pos_gift_receipt",
+    "title": "POS Gift Receipt",
+    "titleAr": "إيصال هدية لنقطة البيع",
+    "summary": "Print price-free gift receipts from the POS",
+    "summaryAr": "طباعة إيصال هدية بدون أسعار من نقطة البيع",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106699",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_gift_receipt"
+  },
+  {
+    "technical": "nz_pos_dual_receipt",
+    "title": "POS Kitchen Receipt | Dual Receipt Print",
+    "titleAr": "إيصال المطبخ | طباعة مزدوجة",
+    "summary": "Print kitchen receipt alongside customer receipt in one print command",
+    "summaryAr": "طباعة إيصال المطبخ مع إيصال العميل في أمر طباعة واحد",
+    "price": "4.66",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106668",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_dual_receipt"
+  },
+  {
+    "technical": "nz_pos_merge_orders",
+    "title": "POS Merge Orders",
+    "titleAr": "دمج طلبات نقطة البيع",
+    "summary": "Merge multiple Ongoing POS orders into one from the Ticket Screen",
+    "summaryAr": "دمج عدة طلبات مفتوحة في طلب واحد من شاشة التذاكر",
+    "price": "5.59",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106674",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_merge_orders"
+  },
+  {
+    "technical": "nz_pos_multi_currency",
+    "title": "POS Multi Currency Payment",
+    "titleAr": "دفع بعدة عملات في نقطة البيع",
+    "summary": "Accept payments in multiple currencies in Point of Sale",
+    "summaryAr": "قبول الدفع بأكثر من عملة في نقطة البيع",
+    "price": "23.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106680",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_multi_currency"
+  },
+  {
+    "technical": "nz_pos_pharmacy_prescription",
+    "title": "POS Pharmacy Prescription",
+    "titleAr": "وصفة الصيدلية في نقطة البيع",
+    "summary": "Manage and load pharmacy prescriptions from POS",
+    "summaryAr": "إدارة وصفات الصيدلية وتحميلها من نقطة البيع",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106700",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_pharmacy_prescription"
+  },
+  {
+    "technical": "nz_pos_product_price",
+    "title": "POS Product Price on Card",
+    "titleAr": "سعر المنتج على البطاقة",
+    "summary": "Shows the product price (respecting the active pricelist) on each POS product card",
+    "summaryAr": "إظهار سعر المنتج على البطاقة حسب قائمة الأسعار الفعالة",
+    "price": "5.59",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106724",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_product_price"
+  },
+  {
+    "technical": "nz_pos_product_refundable",
+    "title": "POS Product Refundable",
+    "titleAr": "قابلية إرجاع المنتج",
+    "summary": "Mark products as refundable or non-refundable in Point of Sale",
+    "summaryAr": "تعليم المنتج قابلًا للإرجاع أو غير قابل في نقطة البيع",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106707",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_product_refundable"
+  },
+  {
+    "technical": "nz_pos_product_variants",
+    "title": "POS Product Variants",
+    "titleAr": "متغيرات المنتج في نقطة البيع",
+    "summary": "Choose how POS displays product variants: Odoo default, cards popup, or separate cards",
+    "summaryAr": "اختيار طريقة عرض متغيرات المنتج: الافتراضي، أو نافذة بطاقات، أو بطاقات منفصلة",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106673",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_product_variants"
+  },
+  {
+    "technical": "nz_pos_refund_line_search",
+    "title": "POS Refund Line Search",
+    "titleAr": "بحث بنود الإرجاع",
+    "summary": "Search refund lines in POS Ticket Screen by product name or code",
+    "summaryAr": "البحث في بنود الإرجاع بالاسم أو بالكود من شاشة التذاكر",
+    "price": "14.00",
+    "free": false,
+    "versions": [
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106679",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_refund_line_search"
+  },
+  {
+    "technical": "nz_pos_swipe_delete",
+    "title": "POS Swipe to Delete Order Line",
+    "titleAr": "سحب بند نقطة البيع لحذفه",
+    "summary": "Swipe order lines left to delete them — just like dismissing a notification",
+    "summaryAr": "اسحب بند الطلب لليسار لحذفه",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106669",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_swipe_delete"
+  },
+  {
+    "technical": "nz_pos_table_guest_count",
+    "title": "POS Table Guest Count",
+    "titleAr": "عدد ضيوف الطاولة",
+    "summary": "Ask for guest count when opening an empty restaurant table in POS",
+    "summaryAr": "السؤال عن عدد الضيوف عند فتح طاولة فارغة في مطعم نقطة البيع",
+    "price": "13.99",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106726",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_table_guest_count"
+  },
+  {
+    "technical": "nz_pos_table_restrict",
+    "title": "POS Table Restrict",
+    "titleAr": "تقييد الطاولة",
+    "summary": "Prevent table access conflicts in restaurant POS",
+    "summaryAr": "منع تعارض فتح الطاولة نفسها في نقطة بيع المطاعم",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106678",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_table_restrict"
+  },
+  {
+    "technical": "nz_pos_tip_shortcuts",
+    "title": "POS Tip Shortcuts",
+    "titleAr": "اختصارات البقشيش",
+    "summary": "Adds quick round-up shortcut buttons to the POS tip dialog",
+    "summaryAr": "أزرار تقريب سريعة في نافذة البقشيش",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106683",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pos_tip_shortcuts"
+  },
+  {
+    "technical": "nz_product_label_limit",
+    "title": "Product Label Name Limit",
+    "titleAr": "حد اسم المنتج على الملصق",
+    "summary": "Control product name length in labels",
+    "summaryAr": "التحكم في طول اسم المنتج على الملصقات",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "16.0",
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106727",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_product_label_limit"
+  },
+  {
+    "technical": "nz_quick_filters",
+    "title": "Quick Filters - Side Panel",
+    "titleAr": "فلاتر سريعة — لوحة جانبية",
+    "summary": "Quick filters in the search panel with rich date presets on 14 list views",
+    "summaryAr": "فلاتر سريعة في لوحة البحث مع اختصارات تاريخ على 14 عرض قائمة",
+    "price": "18.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106720",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_quick_filters"
+  },
+  {
+    "technical": "nz_required_field_asterisk",
+    "title": "Required Field Asterisk",
+    "titleAr": "نجمة الحقل الإلزامي",
+    "summary": "Display a red asterisk next to mandatory field labels",
+    "summaryAr": "نجمة حمراء بجانب عنوان كل حقل إلزامي",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106671",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_required_field_asterisk"
+  },
+  {
+    "technical": "nz_smart_export",
+    "title": "Smart Export - Find & Select Fields Faster",
+    "titleAr": "تصدير أذكى للحقول",
+    "summary": "Smart Field Grouping & Filters for Export Data Dialog",
+    "summaryAr": "تجميع الحقول وفلاتر أسرع في نافذة تصدير البيانات",
+    "price": "9.33",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106687",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_smart_export"
+  },
+  {
+    "technical": "nz_quick_access",
+    "title": "Smart Favorites Menu (Quick Access Star)",
+    "titleAr": "قائمة المفضلة السريعة",
+    "summary": "Quick access to your frequently used screens from the systray",
+    "summaryAr": "وصول سريع للشاشات الأكثر استخدامًا من شريط أودو",
+    "price": "4.66",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106710",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_quick_access"
+  },
+  {
+    "technical": "nz_sticky_views",
+    "title": "Sticky Views",
+    "titleAr": "عروض ثابتة عند التمرير",
+    "summary": "Keep headers, footers, columns, and action buttons visible while scrolling",
+    "summaryAr": "إبقاء الترويسات والتذييلات والأعمدة وأزرار الإجراءات ظاهرة أثناء التمرير",
+    "price": "14.92",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106677",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_sticky_views"
+  },
+  {
+    "technical": "nz_take_picture",
+    "title": "Take Picture",
+    "titleAr": "التقاط صورة",
+    "summary": "Take webcam photo for Employees, Users, and Contacts",
+    "summaryAr": "التقاط صورة بالكاميرا للموظفين والمستخدمين وجهات الاتصال",
+    "price": "4.66",
+    "free": false,
+    "versions": [
+      "17.0",
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106694",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_take_picture"
+  },
+  {
+    "technical": "nz_technical",
+    "title": "Technical - Apps Filters",
+    "titleAr": "فلاتر التطبيقات التقنية",
+    "summary": "Add Custom, Odoo, Community, and Enterprise filters to Apps",
+    "summaryAr": "فلاتر للتطبيقات: مخصص، وأودو، ومجتمع، ومؤسسي",
+    "price": "5.59",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106695",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_technical"
+  },
+  {
+    "technical": "nz_track_all_fields",
+    "title": "Track All Fields",
+    "titleAr": "تتبع كل الحقول",
+    "summary": "Enable field tracking for all fields in any model with a single toggle",
+    "summaryAr": "تفعيل تتبع كل الحقول في أي نموذج من مفتاح واحد",
+    "price": "23.32",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106711",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_track_all_fields"
+  },
+  {
+    "technical": "nz_pager_view_all",
+    "title": "View All Records & Reset Pager",
+    "titleAr": "عرض كل السجلات وإعادة الترقيم",
+    "summary": "Add View All and Reset buttons to list and One2Many pagers",
+    "summaryAr": "زرا عرض الكل وإعادة الضبط في ترقيم القائمة وOne2many",
+    "price": "5.59",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106718",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_pager_view_all"
+  },
+  {
+    "technical": "nz_warehouse_kiosk",
+    "title": "Warehouse Kiosk",
+    "titleAr": "كشك المخزن",
+    "summary": "Find product locations and stock levels via warehouse kiosk",
+    "summaryAr": "البحث عن موقع المنتج والكمية من كشك المخزن",
+    "price": "46.65",
+    "free": false,
+    "versions": [
+      "18.0",
+      "19.0"
+    ],
+    "image": "https://apps.odoocdn.com/apps/module_image?image_id=35106665",
+    "url": "https://apps.odoo.com/apps/modules/19.0/nz_warehouse_kiosk"
+  }
+]
