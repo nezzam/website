@@ -34,7 +34,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="../vendor/lenis.css">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css?v=9">
+  <link rel="stylesheet" href="../css/storyveil.css?v=9">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.nezam.co/#organization","name":"Nezam","alternateName":"نظام","url":"https://www.nezam.co/","logo":"https://www.nezam.co/assets/nezam-logo.svg","foundingDate":"2022","email":"info@nezam.co","telephone":"+201550935225","numberOfEmployees":{"@type":"QuantitativeValue","value":2},"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"founder":[{"@type":"Person","name":"أيمن","jobTitle":"Odoo Developer"},{"@type":"Person","name":"دياب"}],"sameAs":["https://www.linkedin.com/company/nezam-systems-solutions/","https://youtube.com/@nezam-co","https://www.facebook.com/share/19yTz2NutZ/","https://github.com/nezzam","https://apps.odoo.com/apps/browse?repo_maintainer_id=814290"]},{"@type":"WebSite","@id":"https://www.nezam.co/#website","url":"https://www.nezam.co/","name":"Nezam","alternateName":"نظام","inLanguage":["en","ar"],"publisher":{"@id":"https://www.nezam.co/#organization"}},{"@type":"WebPage","@id":"https://www.nezam.co/ar/about.html#webpage","url":"https://www.nezam.co/ar/about.html","name":"عن نظام Nezam | مكتب تطوير Odoo في القاهرة","description":"عن نظام Nezam: مكتب Odoo من شخصين في القاهرة، بدأه أيمن و دياب سنة 2022. لسنا شركاء لـ Odoo. وحدات مخصصة وتطبيقات على متجر تطبيقات Odoo.","isPartOf":{"@id":"https://www.nezam.co/#website"},"about":{"@id":"https://www.nezam.co/#organization"},"inLanguage":"ar"},{"@type":"BreadcrumbList","@id":"https://www.nezam.co/ar/about.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://www.nezam.co/ar/"},{"@type":"ListItem","position":2,"name":"عن نظام Nezam | مكتب تطوير Odoo في القاهرة","item":"https://www.nezam.co/ar/about.html"}]}]}</script>
 </head>
 <body>
@@ -97,7 +98,7 @@
           <p data-i18n="about.p4">أصعب حاجة في البداية إن مفيش سابقة تحكي إحنا مين ونظام إيه، فالشركات كانت بتقلق. كل اللي كنا محتاجينه إنها تجرّب، عشان تحكم علينا صح. اللي جرّب عرف.</p>
           <p data-i18n="about.p5">فوق الستين موديول على متجر أودو، ولسنا شركاء لـ Odoo. اللي عندنا شغل بنيناه بإيدينا وأنظمة شركات بتستخدمها كل يوم. وهدفنا إن نظام يكبر، وإننا نعمل نظام لأي شغل: أودو، نظام محلي، تطبيق موبايل، موقع، أو ربطهم كلهم.</p>
           <p data-i18n="about.p6">لو بتقرأ ده وإنت بتختار نظام لشركتك، اكتب لنا. هنقولك اللي يستحق يتبني واللي مايستحقش.</p>
-          <p><a href="index.html#story" data-i18n="about.link">قصة الشعار</a></p>
+          <p><a class="story-open" href="index.html#story" data-i18n="about.link">قصة الشعار</a></p>
           <img class="mark" src="../assets/nezam-logo.svg" alt="Nezam logo" width="228" height="288">
         </div>
         <dl class="facts">
@@ -156,9 +157,62 @@
   <script src="../vendor/gsap.min.js" defer></script>
   <script src="../vendor/ScrollTrigger.min.js" defer></script>
   <script src="../vendor/lenis.min.js" defer></script>
-  <script src="../js/i18n.js" defer></script>
+  <script src="../js/i18n.js?v=9" defer></script>
   <script src="../js/motion.js" defer></script>
-  <script src="../js/about-motion.js" defer></script>
+  <script src="../js/about-motion.js?v=9" defer></script>
+  <script src="../js/storyveil.js?v=9" defer></script>
   <script src="../js/main.js" defer></script>
+
+<div class="storyveil" id="storyveil" role="dialog" aria-modal="true" aria-hidden="true" aria-label="The story of the mark" data-i18n-aria="storyveil.label" tabindex="-1" data-lenis-prevent>
+  <div class="storyveil__track">
+    <div class="storyveil__viewport">
+      <div class="storyveil__stage" data-emblem data-live data-label="Nezam"></div>
+      <div class="storyveil__panel">
+        <div class="storyveil__cards">
+          <article class="storyveil__card" data-step="0">
+            <p class="kicker" data-i18n="story.1.kicker">The gears</p>
+            <h2 data-i18n="story.1.title">Automation</h2>
+            <p data-i18n="story.1.text">Customization and implementation, so the daily work moves together.</p>
+            <p class="storyveil__note" data-i18n="storyveil.note.1">We shape Odoo around the way you already work, so the day runs on one system instead of a folder of spreadsheets.</p>
+          </article>
+          <article class="storyveil__card" data-step="1">
+            <p class="kicker" data-i18n="story.2.kicker">The chef's hat</p>
+            <h2 data-i18n="story.2.title">Restaurants and the counter</h2>
+            <p data-i18n="story.2.text">Point of Sale for kitchens, tables, and shops. Real modules on the Odoo App Store.</p>
+            <p class="storyveil__note" data-i18n="storyveil.note.2">The counter keeps selling when the internet drops, prints the receipt you want, and shows the same table on every screen.</p>
+          </article>
+          <article class="storyveil__card" data-step="2">
+            <p class="kicker" data-i18n="story.3.kicker">The server</p>
+            <h2 data-i18n="story.3.title">The system stays up</h2>
+            <p data-i18n="story.3.text">Migration to a current Odoo version, and support once people are using it.</p>
+            <p class="storyveil__note" data-i18n="storyveil.note.3">We move you to a current version without losing what is in it, then stay close while your team gets used to it.</p>
+          </article>
+          <article class="storyveil__card" data-step="3">
+            <p class="kicker" data-i18n="story.4.kicker">The circuits</p>
+            <h2 data-i18n="story.4.title">Connected to the rest</h2>
+            <p data-i18n="story.4.text">Integrations and consultancy, so Odoo talks to the tools you already run.</p>
+            <p class="storyveil__note" data-i18n="storyveil.note.4">Your shop, your books and your warehouse keep talking to each other, so an order in one place shows up everywhere by itself.</p>
+          </article>
+          <article class="storyveil__card" data-step="4">
+            <p class="kicker" data-i18n="story.5.kicker">The factory</p>
+            <h2 data-i18n="story.5.title">Stock, production, the whole ERP</h2>
+            <p data-i18n="story.5.text">Manufacturing and inventory modules, plus more than 60 apps on the Odoo App Store.</p>
+            <p class="storyveil__note" data-i18n="storyveil.note.5">Stock counts, production orders and a warehouse screen your team can run from a tablet on the floor.</p>
+            <p class="storyveil__more"><button class="storyveil__back" type="button" data-i18n="storyveil.back">Back to About</button></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="storyveil__close" type="button" aria-label="Close the story" data-i18n-aria="storyveil.close"><span aria-hidden="true">&#10005;</span></button>
+  <div class="storyveil__bar" aria-hidden="true"><span></span></div>
+  <div class="storyveil__rail">
+    <button class="storyveil__nav storyveil__nav--up" type="button" data-story-prev aria-label="Previous step" data-i18n-aria="storyveil.prev" disabled><span class="storyveil__arrow" aria-hidden="true"></span></button>
+    <button class="storyveil__nav storyveil__nav--down" type="button" data-story-next aria-label="Next step"><span class="storyveil__arrow" aria-hidden="true"></span></button>
+  </div>
+  <div class="storyveil__foot">
+    <span class="storyveil__count"><b data-story-count>1</b><span>/</span><span>5</span></span>
+  </div>
+</div>
 </body>
 </html>
