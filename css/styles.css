@@ -2353,3 +2353,24 @@ html[dir="rtl"] .spot__card { direction: rtl; text-align: start; }
 @media (prefers-reduced-motion: reduce) {
   .about-prose::after { transform: scaleY(1); opacity: 0.35; }
 }
+
+/* Founders row: ONE string lives in the DOM at any moment. The row fades the
+   current ordering out, replaces the text, then fades the new one in, so two
+   orderings can never be drawn together. The row is fixed to the width of the
+   wider ordering and to a single line, so the table never shifts and nothing
+   wraps. Alignment follows the writing direction's start edge, so Arabic and
+   English behave the same way. */
+.facts__swap-text {
+  text-align: start;
+}
+
+.facts__swap-string {
+  display: inline-block;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.34s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facts__swap-string { transition: none; }
+}

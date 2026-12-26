@@ -66,10 +66,45 @@
     window.ScrollTrigger.refresh();
   }
 
+  /* Founders row: a single element holds the pair. The row fades the current
+     ordering out, waits for the fade to finish, replaces the text, then fades
+     it back in. Only one string is ever in the DOM, so two orderings cannot be
+     drawn on top of each other in any language or font. The row is measured
+     once and fixed to the wider ordering's width, so the table never shifts.
+     With reduced motion the first ordering stays put. */
+  function swapFoundersText() {
+    var el = document.querySelector(".facts__swap-string");
+    if (!el) return;
+    var a = el.getAttribute("data-order-a");
+    var b = el.getAttribute("data-order-b");
+    if (!a || !b) return;
+
+    var current = el.textContent;
+    el.textContent = a;
+    var wa = el.getBoundingClientRect().width;
+    el.textContent = b;
+    var wb = el.getBoundingClientRect().width;
+    el.textContent = current;
+    el.style.minWidth = Math.ceil(Math.max(wa, wb)) + "px";
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var showingA = el.textContent === a;
+    window.setInterval(function () {
+      el.style.opacity = "0";
+      window.setTimeout(function () {
+        showingA = !showingA;
+        el.textContent = showingA ? a : b;
+        el.style.opacity = "1";
+      }, 360);
+    }, 2000);
+  }
+
   function start() {
     if (started) return;
     started = true;
     boot();
+    swapFoundersText();
   }
 
   function arm() {
