@@ -74,16 +74,23 @@
 
   <main id="main">
 
-    <section class="page-head">
-      <div class="wrap">
-        <nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li><li aria-current="page" data-i18n="nav.about">من نحن</li></ol></nav>
-        <p class="kicker" data-i18n="about.kicker">عن المكتب</p>
-        <h1 data-split data-i18n="about.title">نظام يبني Odoo لشركتك.</h1>
+    <section class="page-head about-head about-head--b">
+      <div class="wrap about-head__grid">
+        <div class="about-head__copy">
+          <nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li><li aria-current="page" data-i18n="nav.about">من نحن</li></ol></nav>
+          <p class="kicker" data-i18n="about.kicker">عن المكتب</p>
+          <h1 data-split data-i18n="about.title">نظام يبني Odoo لشركتك.</h1>
+        </div>
+        <div class="about-head__mark">
+          <div class="about-head__emblem" data-emblem data-live data-assemble data-label="Nezam">
+            <img src="../assets/nezam-logo.svg" alt="Nezam logo" width="228" height="288">
+          </div>
+        </div>
       </div>
     </section>
     <section class="section">
       <div class="wrap about-layout">
-        <div class="prose">
+        <div class="prose about-prose">
           <p data-i18n="about.p1">«نظام» كلمة عربية معناها system. سمّينا الشركة كده لأن هدفنا مش برنامج واحد، لكن إن شغل أي حد يبقى له نظام يخدمه ويسهّل عليه.</p>
           <p data-i18n="about.p2">إحنا أيمن جمال وأحمد دياب. جيران وأصحاب وزملاء مدرسة وكُلية وجامعة واحدة، وبعد الجامعة اشتغلنا مع بعض في شركة واحدة، وفي 2022 بدأنا نظام مع بعض. مش شراكة ورق بس، إحنا اعتبرنا بعض إخوات، وكل حاجة فيها شراكة كاملة.</p>
           <p data-i18n="about.p3">لسه في البداية، وعشان كده كل حاجة بأيدينا. أول موديول نزلناه على المتجر عملناه سوا، ومحدش فينا بيحسب مين عمل إيه. كل تنفيذ بيعدّي على إيدينا الاتنين عشان نتطمن إنه طالع بالشكل والكفاءة والجودة اللي بنرضاها.</p>
@@ -143,11 +150,13 @@
     </div>
   </footer>
 
+  <script src="../js/emblem.js" defer></script>
   <script src="../vendor/gsap.min.js" defer></script>
   <script src="../vendor/ScrollTrigger.min.js" defer></script>
   <script src="../vendor/lenis.min.js" defer></script>
   <script src="../js/i18n.js" defer></script>
   <script src="../js/motion.js" defer></script>
+  <script src="../js/about-motion.js" defer></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>

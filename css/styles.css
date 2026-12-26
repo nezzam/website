@@ -2282,3 +2282,74 @@ html[dir="rtl"] .spot__card { direction: rtl; text-align: start; }
 @media (prefers-reduced-motion: reduce) {
   .spot__card { transition: none !important; }
 }
+
+/* ------------------------------------------------------------------
+   About page: the emblem is a faint watermark behind the headline area
+   only, never behind the body copy, and the story reads as you scroll.
+   ------------------------------------------------------------------ */
+
+.about-head__emblem {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+.about-head__emblem img { display: block; width: 100%; height: auto; }
+
+.about-head--b {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.about-head--b .about-head__grid {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.about-head--b .about-head__mark {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  inset-inline-end: clamp(0px, 2vw, 40px);
+  width: clamp(240px, 40vw, 470px);
+  margin: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  transform: translateY(-50%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 82%);
+  mask-image: radial-gradient(circle at 50% 45%, #000 38%, rgba(0, 0, 0, 0.55) 62%, transparent 82%);
+}
+
+/* the rail: reading progress through the story, on the inline-start edge */
+.about-prose { position: relative; }
+
+@media (min-width: 768px) {
+  .about-prose { padding-inline-start: 2.1rem; }
+
+  .about-prose::before,
+  .about-prose::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .about-prose::before { background: var(--line); }
+
+  .about-prose::after {
+    background: linear-gradient(180deg, var(--teal), var(--orange));
+    transform: scaleY(var(--about-rail, 0));
+    transform-origin: 50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-prose::after { transform: scaleY(1); opacity: 0.35; }
+}

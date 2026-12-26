@@ -74,16 +74,23 @@
 
   <main id="main">
 
-    <section class="page-head">
-      <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html" data-i18n="nav.home">Home</a></li><li aria-current="page" data-i18n="nav.about">About</li></ol></nav>
-        <p class="kicker" data-i18n="about.kicker">About</p>
-        <h1 data-split data-i18n="about.title">Nezam builds Odoo for your company.</h1>
+    <section class="page-head about-head about-head--b">
+      <div class="wrap about-head__grid">
+        <div class="about-head__copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html" data-i18n="nav.home">Home</a></li><li aria-current="page" data-i18n="nav.about">About</li></ol></nav>
+          <p class="kicker" data-i18n="about.kicker">About</p>
+          <h1 data-split data-i18n="about.title">Nezam builds Odoo for your company.</h1>
+        </div>
+        <div class="about-head__mark">
+          <div class="about-head__emblem" data-emblem data-live data-assemble data-label="Nezam">
+            <img src="assets/nezam-logo.svg" alt="Nezam logo" width="228" height="288">
+          </div>
+        </div>
       </div>
     </section>
     <section class="section">
       <div class="wrap about-layout">
-        <div class="prose">
+        <div class="prose about-prose">
           <p data-i18n="about.p1">Nezam is the Arabic word for system. We named the company that because our goal was never one program: it was that anyone's work has a system that serves it and makes it easier.</p>
           <p data-i18n="about.p2">We are Ayman Gamal and Ahmed Diap. Neighbours, friends, schoolmates, then the same university, then the same company after graduation, and in 2022 we started Nezam together. Not a partnership on paper only: we consider each other brothers, and everything here is shared.</p>
           <p data-i18n="about.p3">We are still at the beginning, which is why everything passes through our own hands. We built the first module we published together, and neither of us counts who did what. Every implementation goes through both of us so we are sure it comes out the way we want it: the shape, the efficiency, the quality.</p>
@@ -143,11 +150,13 @@
     </div>
   </footer>
 
+  <script src="js/emblem.js" defer></script>
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/motion.js" defer></script>
+  <script src="js/about-motion.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
